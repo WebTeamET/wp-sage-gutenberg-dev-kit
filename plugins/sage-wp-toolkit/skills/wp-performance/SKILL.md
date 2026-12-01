@@ -42,7 +42,7 @@ Read:
 
 Run:
 
-- `node skills/wp-performance/scripts/perf_inspect.mjs --path=<path> [--url=<url>]`
+- `node "${CLAUDE_PLUGIN_ROOT}/skills/wp-performance/scripts/perf_inspect.mjs" --path=<path> [--url=<url>]` (needs Node 20+ and WP-CLI)
 
 This detects:
 

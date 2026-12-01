@@ -1,0 +1,5 @@
+# Keep LF line endings on every OS. Windows CRLF breaks the bash scan script
+# ("$'\r': command not found") and makes SHA256SUMS.txt fail.
+* text=auto eol=lf
+*.sh  text eol=lf
+*.mjs text eol=lf

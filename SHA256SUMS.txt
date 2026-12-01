@@ -1,10 +1,11 @@
 eb3147aaf5eb02d6007c580a6df369d25095bddaef02217c11e89a7d4db21b11  ./.claude-plugin/marketplace.json
+1d30d155e110d47cc8180339fab102b93517993e6389135ca1f01f75c3ba657a  ./.gitattributes
 07097e8b8e33df45053c05aeec4006a31c79cd114ef9f13c7c8cfc6a7e4c6ee5  ./.gitignore
-5c7ef62b07101a3726b49b2ef3d84df33aa075eb1c92136d96550ad183dedac2  ./CHANGELOG.md
-13e3e99dd53bb7a774afec413a775de92624bfe2b4d1007eb22bfb85be1ed6bf  ./README.md
-5127fb39c8ea0b3f47921fea6379885bb71a1c8054bcf0476c63f446f427ce83  ./plugins/sage-wp-toolkit/.claude-plugin/plugin.json
+db834ed069b5939eae747ee0f183185bbda5bac1f52f69db266271057ef5dd46  ./CHANGELOG.md
+50809282148170d958ca2f50624857f27c75d1c411f2f18db7344ee3d3d03df2  ./README.md
+c5b1ec11d0976dab7c463290cad21be8f33206e1e088e2f355d388f8c5473c3b  ./plugins/sage-wp-toolkit/.claude-plugin/plugin.json
 719b51ce7c565fd5ed49ad6537112d71a0ba8dccc10b94ecce43403b8025e000  ./plugins/sage-wp-toolkit/.mcp.json
-536f8950b3459afb6f102454f56ebb373992e1c4d889c9092f5302fdb4e9f118  ./plugins/sage-wp-toolkit/README.md
+5a1ba0ff7327d5a8711b8d6bbcb54c43dd9d8698d754028830d508bc06781994  ./plugins/sage-wp-toolkit/README.md
 72116ee799d017f9c70735e41ce39426294dd8700f6dc9e3aa5092b6a923c6d5  ./plugins/sage-wp-toolkit/commands/add-branding-section.md
 765539a007817c74ba9fb943bc29ee4e8962db7c028a3cbb4a9d646dca679cb5  ./plugins/sage-wp-toolkit/commands/figma-to-block.md
 96510931151ef722fffb50f0ec1cbafafc7b31f2cea58bff74bc1da1b7a0a872  ./plugins/sage-wp-toolkit/commands/make-acorn-block.md
@@ -19,7 +20,7 @@ dfcb67abbe9d489c33393d7086008486b8ab08d4adcdacafe4923d2f5602feeb  ./plugins/sage
 1e8e83d49d4f2a360f785306739037be046a05f9c334d24ffd87b775db260277  ./plugins/sage-wp-toolkit/skills/wordpress-sage-theme/references/blade.md
 6fbeab8ea3e1b1e4b774e6e2dd0ee7ab2f483d2663b07de57920ce8dba9f7db3  ./plugins/sage-wp-toolkit/skills/wordpress-sage-theme/references/bud.md
 780b649ec26980d77360cd3772e12ec88b02118c2a699d1a0dc499557b137cae  ./plugins/sage-wp-toolkit/skills/wordpress-sage-theme/references/sage.md
-0bb162e63148530991584df1ae8c06fbb33cd4d642c115101ef491e530d6705c  ./plugins/sage-wp-toolkit/skills/wp-block-development/SKILL.md
+ee023e5cf35f1c772308ac383fea2a6fcc3bdecb870b00b4f94f7bdd0ab291f3  ./plugins/sage-wp-toolkit/skills/wp-block-development/SKILL.md
 953725785cda47a6f6fc0ee19d5c96b9b4016300278b68eb64bdaaabf5d41a45  ./plugins/sage-wp-toolkit/skills/wp-block-development/references/attributes-and-serialization.md
 a6f9f3f56f75caf54ece9beaa61835fda4fa241afc9c91cc3db39a9c396f2d63  ./plugins/sage-wp-toolkit/skills/wp-block-development/references/block-json.md
 45a437e3a4bc78e517ed478fb550cdb70c88b5b7bd05fe2b61525c95e2a35e0c  ./plugins/sage-wp-toolkit/skills/wp-block-development/references/creating-new-blocks.md
@@ -31,7 +32,7 @@ b5b0386a03b6c5eabcd9076e3067f78231fef471018e88c1bcf4e4745e9d1e9c  ./plugins/sage
 e4001355e8e6c1117da157881589a2267520a7846666ee7540251114f88f697a  ./plugins/sage-wp-toolkit/skills/wp-block-development/references/supports-and-wrappers.md
 571c08dbc19c99bfdc59d277189e8391bb7651e6ee3ea8f09c2b7c412a2cf9d5  ./plugins/sage-wp-toolkit/skills/wp-block-development/references/tooling-and-testing.md
 01bd752371dd13d3e8c0b1f7a240eed382c0177594449c102e8853a288023951  ./plugins/sage-wp-toolkit/skills/wp-block-development/scripts/list_blocks.mjs
-98381af01491d5bec43f1675f8eb4d119421f08cb73bb772ed01bc92d86404d8  ./plugins/sage-wp-toolkit/skills/wp-performance/SKILL.md
+8c07d22105d3ef8bf509ae8af40a56b0a16b3f008b94c1bf7947d0905ca18290  ./plugins/sage-wp-toolkit/skills/wp-performance/SKILL.md
 42d8465c18f87d2676281ce09534562d7f8f4a4c39342fab012c1b391458fbc8  ./plugins/sage-wp-toolkit/skills/wp-performance/references/autoload-options.md
 54c56935bfd4845515df28c8d6ea801aedd2d5710980ba2f0c3829bf61bd74ff  ./plugins/sage-wp-toolkit/skills/wp-performance/references/cron.md
 ffc6dc561228f2967f939ff4052711103a010f6c60bca442621ad94a051125de  ./plugins/sage-wp-toolkit/skills/wp-performance/references/database.md

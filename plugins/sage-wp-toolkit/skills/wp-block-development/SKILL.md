@@ -27,10 +27,9 @@ Use this skill for block work such as:
 
 ### 0) Triage and locate blocks
 
-1. Run triage:
-   - `node skills/wp-project-triage/scripts/detect_wp_project.mjs`
-2. List blocks (deterministic scan):
-   - `node skills/wp-block-development/scripts/list_blocks.mjs`
+1. Identify the project type: Sage / Acorn theme (`composer.json` requires `roots/acorn`), standalone plugin, or full site (`wp-content/` present).
+2. List blocks (deterministic scan; run from the project root, needs Node 20+):
+   - `node "${CLAUDE_PLUGIN_ROOT}/skills/wp-block-development/scripts/list_blocks.mjs"`
 3. Identify the block root (directory containing `block.json`) you’re changing.
 
 If this repo is a full site (`wp-content/` present), be explicit about *which* plugin/theme contains the block.
@@ -72,7 +71,7 @@ Read:
 - **Dynamic block** (server-rendered): use `render` in `block.json` (or `render_callback` in PHP) and keep `save()` minimal or `null`.
 - **Interactive frontend behavior**:
   - Prefer `viewScriptModule` for modern module-based view scripts where supported.
-  - If you're working primarily on `data-wp-*` directives or stores, also use `wp-interactivity-api`.
+  - If you're working primarily on `data-wp-*` directives or stores, also use the `wp-interactivity-api` skill if it is installed (it is not part of this plugin).
 
 ### 4) Update `block.json` safely
 

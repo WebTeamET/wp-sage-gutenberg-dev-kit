@@ -2,6 +2,15 @@
 
 All notable changes to the `sage-wp-toolkit` plugin. Versions match `plugins/sage-wp-toolkit/.claude-plugin/plugin.json`.
 
+## 1.2.1 — 2026-12-01
+
+Makes the repo installable and usable on any teammate's machine.
+
+- **Fixed:** `wp-block-development` and `wp-performance` called their helper scripts with relative paths (`node skills/...`). Those paths break once the plugin is installed, because Claude runs from the theme folder. Both now use `${CLAUDE_PLUGIN_ROOT}`.
+- **Fixed:** `wp-block-development` told Claude to run `wp-project-triage/scripts/detect_wp_project.mjs`, a skill that is not in this plugin. That step is replaced with a simple project-type check. `wp-interactivity-api` is now marked as optional and not included.
+- **README:** GitHub Desktop is now the main install path, since terminal git rejects passwords on private repos. Added Windows paths, a requirements table, "check it works" steps, prerequisites per command, update steps, troubleshooting and uninstall.
+- **Added `.gitattributes`** so that Windows checkouts keep LF line endings. With CRLF, the bash scan script fails and the checksums don't match.
+
 ## 1.2.0 — 2026-12-01
 
 The first release from this repository (`WebTeamET/wordpress-sage-toolkit`). It merges the self-maintained local edition (1.1.0-local) back into a shared, versioned repo.

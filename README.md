@@ -1,10 +1,10 @@
 # WordPress Sage Toolkit
 
-A Claude Code marketplace from Encircle Technologies for **Sage 11 WordPress themes** (Blade + Tailwind v4 + Vite + Acorn).
+A Claude Code plugin from Encircle Technologies for **Sage 11 WordPress themes** (Blade + Tailwind v4 + Vite + Acorn).
 Install it once and Claude follows the same rules on every Sage project: blocks that look and edit like the frontend,
 secure PHP by default, and a supply-chain scan before anything gets built.
 
-**Current version: 1.2.0.** See [`CHANGELOG.md`](CHANGELOG.md).
+**Current version: 1.2.1.** See [`CHANGELOG.md`](CHANGELOG.md).
 
 ---
 
@@ -23,11 +23,11 @@ secure PHP by default, and a supply-chain scan before anything gets built.
 
 ### Slash commands (you run these yourself)
 
-| Command | Use it to |
-|---|---|
-| `/sage-wp-toolkit:make-acorn-block` | Scaffold a dynamic Gutenberg block (PHP class + Blade view + JSX editor + CSS) from raw HTML and notes. |
-| `/sage-wp-toolkit:figma-to-block` | Scaffold a block from a Figma URL, with screenshot verification. Needs Figma connected (see below). |
-| `/sage-wp-toolkit:add-branding-section` | Add a settings section to the Appearance → Branding admin page (all 5 layers). |
+| Command | Use it to | Needs |
+|---|---|---|
+| `/sage-wp-toolkit:make-acorn-block` | Scaffold a dynamic Gutenberg block (PHP class + Blade view + JSX editor + CSS) from raw HTML and notes. | A Sage / Acorn theme |
+| `/sage-wp-toolkit:figma-to-block` | Scaffold a block from a Figma URL, with screenshot verification. | Figma connected (see *After installing*) |
+| `/sage-wp-toolkit:add-branding-section` | Add a settings section to the Appearance → Branding admin page (all 5 layers). | A theme that already has the Branding page (`app/Providers/BrandingServiceProvider.php`) |
 
 ### Bundled Figma MCP
 
@@ -38,62 +38,78 @@ Figma account, and no tokens are shared or stored in this repo.
 
 ## Requirements
 
-- [Claude Code](https://claude.com/claude-code), recent version (`claude --version`)
-- Read access to this private repo (`WebTeamET/wordpress-sage-toolkit`)
-- For theme work: PHP 8.2+, Node 20+, Composer
+| What | Why |
+|---|---|
+| [Claude Code](https://claude.com/claude-code), recent version (`claude --version`) | Runs the plugin |
+| Access to `WebTeamET/wordpress-sage-toolkit` on GitHub | The repo is private, so ask a WebTeamET admin to add your GitHub account |
+| [GitHub Desktop](https://desktop.github.com) | The easiest way to download and update a private repo |
+| Node.js 20+ | Only for the two helper scripts (block list, performance report) |
+| `bash` | Runs the security scan. Built into macOS and Linux; on Windows use **Git Bash** (comes with Git for Windows) or WSL |
+| PHP 8.2+ and Composer | For the theme projects you work on, not for the plugin itself |
 
 ---
 
-## Installation
+## Installation (about 5 minutes)
 
-The repo is **private**, so Claude Code needs your GitHub access to download it. Pick one option.
+### Step 1 — Download the repo with GitHub Desktop
 
-### Option A — install straight from GitHub (simplest)
+1. Open GitHub Desktop and sign in: **Settings → Accounts → Sign in to GitHub.com** (Windows: **File → Options → Accounts**).
+2. **File → Clone Repository… → GitHub.com** tab → select `WebTeamET/wordpress-sage-toolkit`.
+3. **Local path:** choose a permanent folder, for example `~/Documents/wordpress-sage-toolkit` (Windows: `C:\Users\<you>\Documents\wordpress-sage-toolkit`).
+4. Click **Clone**.
 
-Your terminal's `git` must already be signed in to GitHub. A quick check is `git ls-remote https://github.com/WebTeamET/wordpress-sage-toolkit.git`, which should list branches rather than ask for a password.
+Keep this folder; don't move or delete it. Claude Code reads the plugin from it, and you update by pulling into it.
+
+### Step 2 — Install the plugin
+
+Open Terminal (Windows: PowerShell or Git Bash) and run the two commands below. Change the path if you cloned somewhere else, and keep the quotes.
+
+```bash
+claude plugin marketplace add "$HOME/Documents/wordpress-sage-toolkit"
+claude plugin install sage-wp-toolkit@wordpress-sage-toolkit --scope user
+```
+
+On Windows PowerShell, use `"$env:USERPROFILE\Documents\wordpress-sage-toolkit"` as the path.
+
+`--scope user` turns the plugin on for every project on your computer.
+
+### Step 3 — Check it works
+
+```bash
+claude plugin list
+```
+
+You should see `sage-wp-toolkit@wordpress-sage-toolkit`, **Version: 1.2.1**, **Status: enabled**. Then:
+
+1. Restart Claude Code.
+2. Type `/sage-wp-toolkit:` in Claude Code, and the three commands should appear.
+3. Run `/mcp`, choose **figma** and sign in with your Figma account. You only need this for `figma-to-block`.
+
+<details>
+<summary>Alternative: install straight from GitHub without cloning (advanced)</summary>
+
+This only works if terminal `git` can already read private repos. That means you've signed in with the GitHub CLI
+(`gh auth login`) or set up an SSH key or personal access token; a normal GitHub password is **rejected**.
 
 ```bash
 claude plugin marketplace add WebTeamET/wordpress-sage-toolkit
 claude plugin install sage-wp-toolkit@wordpress-sage-toolkit --scope user
 ```
 
-### Option B — clone with GitHub Desktop, then install from the folder
+If it fails with `Authentication failed`, use the GitHub Desktop steps above.
+</details>
 
-Use this when GitHub Desktop is signed in but terminal `git` is not.
+### Moving from an older edition
 
-1. GitHub Desktop → **File → Clone Repository → GitHub.com** tab → pick `WebTeamET/wordpress-sage-toolkit` → **Clone**.
-2. Install from the cloned folder (change the path to where you cloned it):
-
-```bash
-claude plugin marketplace add "/path/to/wordpress-sage-toolkit"
-claude plugin install sage-wp-toolkit@wordpress-sage-toolkit --scope user
-```
-
-`--scope user` turns the plugin on for every project on your machine.
-
-### After installing
-
-1. Restart Claude Code.
-2. Run `/plugin` and check that `sage-wp-toolkit` is listed and enabled.
-3. Run `/mcp`, choose **figma** and sign in. You only need this for `/sage-wp-toolkit:figma-to-block`.
-
-### Moving from the local edition (1.1.0-local)
-
-If you installed the older `sage-wp-toolkit-local` folder edition, remove it first so the two copies don't clash:
+If you had the older `sage-wp-toolkit-local` folder edition or the original `sage-gutenberg-block-wp-toolkit`, remove it
+**before** step 2 so the two copies don't clash. Ignore any "not found" messages:
 
 ```bash
 claude plugin uninstall sage-wp-toolkit@sage-wp-toolkit-local --scope user
 claude plugin marketplace remove sage-wp-toolkit-local
-```
-
-If the original GitHub version is still there too:
-
-```bash
 claude plugin uninstall sage-wp-toolkit@sage-gutenberg-block-wp-toolkit --scope user
 claude plugin marketplace remove sage-gutenberg-block-wp-toolkit
 ```
-
-Then follow Option A or B above. Commands keep the same names.
 
 ---
 
@@ -101,7 +117,7 @@ Then follow Option A or B above. Commands keep the same names.
 
 Plugins can't load project-wide guidance on their own, so each Sage project gets a `CLAUDE.md`:
 
-1. Copy [`templates/CLAUDE.md.template`](templates/CLAUDE.md.template) into the theme project's root as `CLAUDE.md`.
+1. Copy `templates/CLAUDE.md.template` from your cloned folder into the theme project's root and rename it to `CLAUDE.md`.
 2. Fill in the placeholders: `<CLIENT_NAME>`, `<FIGMA_FILE_URL>`, `<THEME_FOLDER>`, `<TEXT_DOMAIN>`, `<BLOCK_NAMESPACE>`.
 3. Keep credentials out of it. Write `[API_KEY]`-style placeholders and never paste real tokens or passwords.
 
@@ -113,7 +129,7 @@ Run this **before** `npm install`, `npm ci`, `npm run dev|build` or `composer in
 It is read-only: it changes nothing, makes no network calls and runs no project code.
 
 ```bash
-bash plugins/sage-wp-toolkit/skills/security-hardening/scripts/supply-chain-scan.sh /path/to/theme
+bash "$HOME/Documents/wordpress-sage-toolkit/plugins/sage-wp-toolkit/skills/security-hardening/scripts/supply-chain-scan.sh" /path/to/theme
 ```
 
 - Exit `0` → clean.
@@ -123,30 +139,55 @@ The `make-acorn-block` and `figma-to-block` commands run this scan for you.
 
 ---
 
-## Keeping it up to date (team members)
+## Getting updates
 
-When a new version is pushed:
+When someone pushes a new version:
+
+1. In GitHub Desktop, select `wordpress-sage-toolkit` → **Fetch origin** → **Pull origin**.
+2. Run `claude plugin marketplace update wordpress-sage-toolkit`
+3. Restart Claude Code. `claude plugin list` shows the new version number.
+
+---
+
+## Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| `Authentication failed` / `Password authentication is not supported` | Terminal git isn't signed in. Use the GitHub Desktop install (Step 1). |
+| Repo isn't listed in GitHub Desktop's clone window | Your GitHub account doesn't have access yet. Ask a WebTeamET admin. |
+| `/sage-wp-toolkit:` commands don't appear | Restart Claude Code. Then check `claude plugin list` shows the plugin as **enabled**; if it is disabled, run `claude plugin enable sage-wp-toolkit@wordpress-sage-toolkit`. |
+| Two copies of the plugin / odd behaviour | An older edition is still installed. See *Moving from an older edition*. |
+| `figma-to-block` says Figma is not connected | Run `/mcp` → **figma** → sign in. |
+| `bash: command not found` on Windows | Run the scan from **Git Bash** or WSL instead of PowerShell or CMD. |
+| `node: command not found` | Install Node.js 20+ (LTS) from nodejs.org. Only the block-list and performance helpers need it. |
+| Plugin stopped working after moving the cloned folder | Run `claude plugin marketplace remove wordpress-sage-toolkit`, then repeat Step 2 with the new path. |
+
+---
+
+## Uninstall
 
 ```bash
-claude plugin marketplace update wordpress-sage-toolkit
+claude plugin uninstall sage-wp-toolkit@wordpress-sage-toolkit --scope user
+claude plugin marketplace remove wordpress-sage-toolkit
 ```
 
-Then restart Claude Code. If you used Option B, pull in GitHub Desktop first (**Fetch origin → Pull**), then run the update.
+Then delete the cloned folder if you no longer need it.
 
 ---
 
 ## Making changes (maintainers)
 
-1. Edit the files: skills are `plugins/sage-wp-toolkit/skills/<name>/SKILL.md` and commands are `plugins/sage-wp-toolkit/commands/<name>.md`.
-2. Test locally by pointing a marketplace at your working folder (`claude plugin marketplace add "/path/to/your/clone"`), then restart Claude Code.
+1. Edit the files in your cloned folder: skills are `plugins/sage-wp-toolkit/skills/<name>/SKILL.md` and commands are `plugins/sage-wp-toolkit/commands/<name>.md`. Restart Claude Code to try the changes; the plugin is read from this folder.
+2. When a skill runs a bundled script, write the path as `${CLAUDE_PLUGIN_ROOT}/skills/<name>/scripts/<file>`, never a relative path. Relative paths break once the plugin is installed.
 3. Bump `version` in `plugins/sage-wp-toolkit/.claude-plugin/plugin.json` and add an entry to `CHANGELOG.md`.
-4. Regenerate the checksum file from the repo root:
+4. Check the manifests: `claude plugin validate .` (one warning about `contributors` is expected and harmless).
+5. Regenerate the checksum file from the repo root:
 
    ```bash
    find . -type f ! -path './.git/*' ! -name SHA256SUMS.txt ! -name .DS_Store | LC_ALL=C sort | xargs shasum -a 256 > SHA256SUMS.txt
    ```
 
-5. Commit and push with GitHub Desktop, with a message such as `feat(skills): add …` or `fix(commands): …`.
+6. In GitHub Desktop, write a summary such as `feat(skills): add …` or `fix(commands): …`, click **Commit to main**, then **Push origin**.
 
 To check that a copy hasn't been tampered with (for example, a downloaded zip): `shasum -a 256 -c SHA256SUMS.txt`.
 
@@ -175,6 +216,7 @@ wordpress-sage-toolkit/
 │       ├── commands/                    # /sage-wp-toolkit:* slash commands
 │       └── skills/                      # auto-loaded skills (+ references, scripts)
 ├── templates/CLAUDE.md.template         # per-project CLAUDE.md starting point
+├── .gitattributes                       # keeps LF line endings (scripts break with Windows CRLF)
 ├── CHANGELOG.md
 ├── SHA256SUMS.txt                       # file checksums (regenerate on every change)
 └── README.md
