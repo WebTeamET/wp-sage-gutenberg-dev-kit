@@ -463,3 +463,27 @@ function format_acf_image($image, $size = 'large') {
    ```php
    add_filter('acf/load_value', '__return_false');
    ```
+
+## Safety rules (learned on real projects; read before changing field groups)
+
+These are the mistakes that broke or nearly broke live sites. Treat them as rules, not tips.
+
+1. **Never import a whole field-group JSON into a database that already has that group.** The database and the
+   JSON often differ in *both* directions (fields added in wp-admin on one environment, in code on another).
+   An import or a "save" overwrites the group and **silently deletes** fields that only one side had.
+   Add new layouts or fields one at a time: in ACF admin, or via the ACF API with the **same field keys** as the repo JSON.
+2. **Check how Local JSON is wired before trusting it.** `acf/settings/save_json` without a matching
+   `acf/settings/load_json` means the JSON is write-only: ACF loads from the DB and there is no Sync UI. Saving the
+   group in wp-admin then rewrites the JSON from the DB and can drop layouts that exist only in the file.
+3. **Field keys are the identity, names are the API.** Keep `field_…` keys identical across environments when you
+   copy fields. Hook filters by field **name** (`acf/load_field/name=…`) so they work even where keys differ.
+4. **Guard ACF calls.** The theme must not fatal when ACF is inactive (plugin update, migration, safe mode):
+   `if (function_exists('get_field')) { … }`. Never call `get_field()` at file-include time in `functions.php`.
+5. **Empty `post__in` returns ALL posts.** Relationship / post-object values can be empty or contain stale IDs.
+   Use `array_filter(array_map('absint', (array) $ids))` and return early when the result is empty, *before* building `WP_Query`.
+6. **Script / raw-HTML fields** (header, body or footer scripts) must be editable only by users with `unfiltered_html`:
+   hide them with `acf/prepare_field` and block saves with `acf/pre_update_value` for everyone else.
+7. **Relationship pickers on big sites:** restrict the search to titles (`search_columns`) and add filters; searching all
+   meta (some "better search" add-ons do this) makes the picker take seconds per keystroke.
+8. **Field changes are database changes.** Every environment (local, staging, live) needs the change applied
+   separately and on purpose. List the manual steps in the task notes; never assume the repo JSON alone deploys it.

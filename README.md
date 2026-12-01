@@ -4,7 +4,7 @@ A Claude Code plugin from Encircle Technologies for **Sage 11 WordPress themes**
 Install it once and Claude follows the same rules on every Sage project: blocks that look and edit like the frontend,
 secure PHP by default, and a supply-chain scan before anything gets built.
 
-**Current version: 1.2.1.** See [`CHANGELOG.md`](CHANGELOG.md).
+**Current version: 1.3.0.** See [`CHANGELOG.md`](CHANGELOG.md).
 
 ---
 
@@ -28,6 +28,16 @@ secure PHP by default, and a supply-chain scan before anything gets built.
 | `/sage-wp-toolkit:make-acorn-block` | Scaffold a dynamic Gutenberg block (PHP class + Blade view + JSX editor + CSS) from raw HTML and notes. | A Sage / Acorn theme |
 | `/sage-wp-toolkit:figma-to-block` | Scaffold a block from a Figma URL, with screenshot verification. | Figma connected (see *After installing*) |
 | `/sage-wp-toolkit:add-branding-section` | Add a settings section to the Appearance → Branding admin page (all 5 layers). | A theme that already has the Branding page (`app/Providers/BrandingServiceProvider.php`) |
+
+### Startup rules (automatic)
+
+When Claude Code starts inside a **Sage / Acorn project** (a `composer.json` that requires `roots/acorn`, in the project
+root or a normal theme folder), the plugin's startup hook loads the core rules into the session: editor parity,
+security, the supply-chain scan, front-end rules and ACF safety. You don't type anything, and the rules apply from the first message.
+
+- In any other project it prints nothing and costs nothing.
+- It is read-only: it only looks for `composer.json` files, uses no network and runs no project code.
+- To check it: start Claude Code in a Sage project and ask *"which sage-wp-toolkit rules are active?"*
 
 ### Bundled Figma MCP
 
@@ -79,7 +89,7 @@ On Windows PowerShell, use `"$env:USERPROFILE\Documents\wordpress-sage-toolkit"`
 claude plugin list
 ```
 
-You should see `sage-wp-toolkit@wordpress-sage-toolkit`, **Version: 1.2.1**, **Status: enabled**. Then:
+You should see `sage-wp-toolkit@wordpress-sage-toolkit`, **Version: 1.3.0**, **Status: enabled**. Then:
 
 1. Restart Claude Code.
 2. Type `/sage-wp-toolkit:` in Claude Code, and the three commands should appear.
@@ -160,6 +170,7 @@ When someone pushes a new version:
 | `figma-to-block` says Figma is not connected | Run `/mcp` → **figma** → sign in. |
 | `bash: command not found` on Windows | Run the scan from **Git Bash** or WSL instead of PowerShell or CMD. |
 | `node: command not found` | Install Node.js 20+ (LTS) from nodejs.org. Only the block-list and performance helpers need it. |
+| Startup rules don't appear in a Sage project | Start Claude Code from the project folder (or its parent), and check that the theme's `composer.json` requires `roots/acorn`. On Windows, Claude Code needs Git Bash installed to run hooks. |
 | Plugin stopped working after moving the cloned folder | Run `claude plugin marketplace remove wordpress-sage-toolkit`, then repeat Step 2 with the new path. |
 
 ---
@@ -214,6 +225,7 @@ wordpress-sage-toolkit/
 │       ├── .claude-plugin/plugin.json   # plugin manifest + version
 │       ├── .mcp.json                    # bundled Figma MCP server
 │       ├── commands/                    # /sage-wp-toolkit:* slash commands
+│       ├── hooks/                       # startup hook: loads core rules in Sage projects
 │       └── skills/                      # auto-loaded skills (+ references, scripts)
 ├── templates/CLAUDE.md.template         # per-project CLAUDE.md starting point
 ├── .gitattributes                       # keeps LF line endings (scripts break with Windows CRLF)

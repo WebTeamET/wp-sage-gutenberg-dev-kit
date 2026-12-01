@@ -2,9 +2,17 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## Front-end code rules (mandatory)
+## Toolkit rules (mandatory)
 
-**Whenever you write or edit HTML, CSS, or JavaScript, you MUST follow the `sage-wp-toolkit:frontend-code-rules` skill exactly.** No exceptions. (Install the `sage-wp-toolkit` plugin — see team setup docs — and this triggers automatically; this line is a backup reminder.)
+This project uses the `sage-wp-toolkit` plugin (repo: WebTeamET/wordpress-sage-toolkit). Its startup hook loads the core rules
+automatically; these lines are a backup reminder. No exceptions:
+
+- **Any HTML / CSS / JS** → follow `sage-wp-toolkit:frontend-code-rules`.
+- **Any Gutenberg block** → follow `sage-wp-toolkit:gutenberg-editor-parity` (editor = frontend, inline RichText, InnerBlocks repeaters, sidebar = settings only).
+- **Any PHP that handles requests or prints data** → follow `sage-wp-toolkit:security-hardening`.
+- **Before `npm install|ci`, `npm run dev|build` or `composer install` after a pull, clone or unzip** → run the supply-chain scan; exit 1 = stop.
+- **ACF field groups / ACF JSON** → read the Safety rules in the `wordpress-sage-theme` skill's `references/acf.md` first.
+- Never put credentials or client personal data in code, commits or chat; use `[API_KEY]`-style placeholders.
 
 ## Figma Design File
 

@@ -25,7 +25,7 @@ Sage is a WordPress theme framework by Roots that provides modern development pr
 2. **Configure build tools**: Run `npm install && composer install`, then configure `vite.config.js` for asset entries and Tailwind v4
 3. **Create Blade templates**: Place templates in `resources/views/`, using layouts in `layouts/`, components in `components/`
 4. **Wire up WordPress templates**: Map WordPress template hierarchy to Blade files (e.g., `page.blade.php` for page templates)
-5. **Integrate ACF fields**: Use `get_field()` for basic fields, `have_rows()` loops for repeaters and flexible content
+5. **Integrate ACF fields**: Use `get_field()` for basic fields, `have_rows()` loops for repeaters and flexible content. Before changing field groups or ACF JSON, read the **Safety rules** at the end of `references/acf.md`
 6. **Build and verify**: Run `npm run build`, verify `public/manifest.json` exists, check browser console for asset errors
 7. **Deploy**: Ensure the production build step (`npm run build`) runs during deployment; raw source files cannot be served directly
 

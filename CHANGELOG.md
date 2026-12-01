@@ -2,6 +2,21 @@
 
 All notable changes to the `sage-wp-toolkit` plugin. Versions match `plugins/sage-wp-toolkit/.claude-plugin/plugin.json`.
 
+## 1.3.0 — 2026-12-01
+
+Rules now switch on by themselves on every teammate's PC, instead of waiting for Claude to pick the right skill.
+
+- **New startup hook** (`plugins/sage-wp-toolkit/hooks/`). When a session starts in a Sage / Acorn project, it loads the core
+  rules: editor parity, security hardening, the supply-chain scan command (with the real path), front-end rules,
+  ACF safety and no credentials. It replaces the personal `~/.claude/rules/sage/` rule file that only one machine had.
+  It is read-only, uses no network, takes ~300 tokens and only runs in Sage projects; other projects get nothing.
+- **ACF safety rules** added to `wordpress-sage-theme/references/acf.md`, with a pointer in the skill. Covered: never
+  import a whole field-group JSON over a live DB, save_json without load_json, keep field keys stable and hook by name,
+  guard `get_field()`, empty `post__in` returns everything, lock script fields to `unfiltered_html`, fast relationship
+  pickers, and apply field changes per environment.
+- **`templates/CLAUDE.md.template`** now lists every mandatory skill, not only the front-end rules.
+- README: new "Startup rules (automatic)" section and a troubleshooting row.
+
 ## 1.2.1 — 2026-12-01
 
 Makes the repo installable and usable on any teammate's machine.
