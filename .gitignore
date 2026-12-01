@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+
+# Release zips are made from tags, never committed
+*.zip
+
+# Local / personal Claude Code config — never share
+.claude/settings.local.json
+.env
+.env.*
+
+# Installed or generated folders (only scripts live here, no dependencies)
+node_modules/
+vendor/

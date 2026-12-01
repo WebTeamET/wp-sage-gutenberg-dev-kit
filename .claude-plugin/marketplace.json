@@ -1,0 +1,14 @@
+{
+  "name": "wordpress-sage-toolkit",
+  "owner": {
+    "name": "Encircle Technologies"
+  },
+  "description": "Encircle Technologies Claude Code marketplace for Sage / Acorn WordPress theme and Gutenberg block development.",
+  "plugins": [
+    {
+      "name": "sage-wp-toolkit",
+      "source": "./plugins/sage-wp-toolkit",
+      "description": "Sage 11 (Blade + Tailwind v4 + Vite + Acorn) toolkit: block scaffolding with editor parity, security hardening + PolinRider scan, branding settings, front-end code rules, performance diagnostics."
+    }
+  ]
+}
