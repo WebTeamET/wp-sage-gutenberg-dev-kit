@@ -8,7 +8,7 @@
     {
       "name": "sage-wp-toolkit",
       "source": "./plugins/sage-wp-toolkit",
-      "description": "Sage 11 (Blade + Tailwind v4 + Vite + Acorn) toolkit: block scaffolding with editor parity, security hardening + PolinRider scan, branding settings, front-end code rules, performance diagnostics."
+      "description": "Sage 11 (Blade + Tailwind v4 + Vite + Acorn) toolkit: block scaffolding with editor parity, security hardening + PolinRider scan, branding settings, PageSpeed optimization, front-end code rules, performance diagnostics."
     }
   ]
 }

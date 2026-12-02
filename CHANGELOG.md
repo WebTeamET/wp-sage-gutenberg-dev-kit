@@ -2,11 +2,28 @@
 
 All notable changes to the `sage-wp-toolkit` plugin. Versions match `plugins/sage-wp-toolkit/.claude-plugin/plugin.json`.
 
-## Unreleased
+## 1.4.0 — 2026-12-02
 
-- **Docs:** `README.md` is now a short install guide (requirements, 3 install steps, commands, update).
-  All detail — project setup, how to use each command, security scan, troubleshooting, uninstall, maintainer notes —
-  moved to the new `DOCUMENTATION.md`, linked from the README.
+New: evidence-based speed optimization, built from what worked on real Sage / Radicle speed projects.
+
+- **New command `/sage-wp-toolkit:speed-optimize`.** Asks the project's workflow first (where to measure, how code
+  reaches live, how to release, whether third-party scripts may wait for the first interaction), then measures live,
+  reads the PageSpeed/Lighthouse report, fixes only what the report proves, verifies nothing changed, and reports.
+  `audit` argument = measure and report only.
+- **New skill `speed-optimization`.** Rules for any speed work: evidence only (no guessing), live server response time
+  first, a fixed order of work (server → LCP → render-blocking → third parties → JS/CSS → image attributes → CLS →
+  backend → image files last), Sage structure kept, and anti-loop limits (state file, max 2 attempts per fix, stop rules).
+  References: proven fix patterns with code, and measuring/verification/release steps.
+- **Three read-only scripts:** `psi-report.mjs` (PageSpeed median of 3 + ranked report evidence; reads local Lighthouse
+  JSON too; no API key needed, falls back to local Lighthouse or pagespeed.web.dev when the free quota is used up),
+  `measure-server.sh` (live TTFB + cache/cookie/compression headers), `speed-scan.sh` (theme code hints).
+- **New command `/sage-wp-toolkit:pagespeed-key`** (optional). Copy a PageSpeed API key, run the command: it is read from
+  the clipboard, checked with Google, saved to a private file outside every project and never shown. Without a key
+  everything still works; when the free shared quota runs out, measuring switches to local Lighthouse automatically
+  (if installed) or asks one simple question.
+- Startup hook, `CLAUDE.md` template and READMEs point to the new rules.
+- **Docs:** `README.md` is now a short install guide (2 commands inside Claude Code). All detail moved to the new
+  `DOCUMENTATION.md`, linked from the README.
 
 ## 1.3.0 — 2026-12-01
 

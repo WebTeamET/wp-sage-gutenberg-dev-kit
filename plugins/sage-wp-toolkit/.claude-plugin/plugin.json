@@ -1,8 +1,8 @@
 {
   "name": "sage-wp-toolkit",
   "displayName": "Sage WP Toolkit",
-  "description": "Claude Code skills and commands for Sage 11 (Blade + Tailwind v4 + Vite + Acorn) WordPress theme development: Gutenberg block scaffolding from Figma or HTML with FSE-style editor parity (inline RichText, InnerBlocks), security hardening (no unauthenticated writes/injection, PolinRider supply-chain scan), branding-settings scaffolding, front-end code rules, and WP performance diagnostics.",
-  "version": "1.3.0",
+  "description": "Claude Code skills and commands for Sage 11 (Blade + Tailwind v4 + Vite + Acorn) WordPress theme development: Gutenberg block scaffolding from Figma or HTML with FSE-style editor parity (inline RichText, InnerBlocks), security hardening (no unauthenticated writes/injection, PolinRider supply-chain scan), branding-settings scaffolding, evidence-based PageSpeed optimization (speed-optimize), front-end code rules, and WP performance diagnostics.",
+  "version": "1.4.0",
   "author": {
     "name": "Encircle Technologies"
   },
@@ -22,6 +22,8 @@
     "gutenberg",
     "acorn",
     "figma",
-    "security"
+    "security",
+    "performance",
+    "pagespeed"
   ]
 }

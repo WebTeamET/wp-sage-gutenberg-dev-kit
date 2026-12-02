@@ -3,7 +3,7 @@
 A Claude Code plugin for **Sage 11 WordPress themes**. Once installed, Claude builds Gutenberg blocks that edit like
 the frontend, writes secure PHP, and scans for supply-chain malware before every build — automatically.
 
-**Version 1.3.0** · 📖 **[Full documentation & how to use →](DOCUMENTATION.md)**
+**Version 1.4.0** · 📖 **[Full documentation & how to use →](DOCUMENTATION.md)**
 
 ---
 
@@ -24,7 +24,7 @@ Open Claude Code and run these two commands, one after the other:
 /plugin install sage-wp-toolkit@wordpress-sage-toolkit
 ```
 
-Restart Claude Code, then type `/sage-wp-toolkit:`. If three commands appear, you're done. ✅
+Restart Claude Code, then type `/sage-wp-toolkit:`. If the `sage-wp-toolkit` commands appear, you're done. ✅
 
 > Using `figma-to-block`? Run `/mcp` → **figma** → sign in (one time).
 >
@@ -40,6 +40,8 @@ Open Claude Code in your Sage theme folder and work as usual — the rules switc
 | `/sage-wp-toolkit:make-acorn-block` | Build a block from HTML you paste |
 | `/sage-wp-toolkit:figma-to-block` | Build a block from a Figma link |
 | `/sage-wp-toolkit:add-branding-section` | Add a section to Appearance → Branding |
+| `/sage-wp-toolkit:speed-optimize` | Make the site faster (PageSpeed) without changing how it looks or works |
+| `/sage-wp-toolkit:pagespeed-key` | *Optional:* save a free PageSpeed API key — copy it, then run this |
 
 ## Update
 
