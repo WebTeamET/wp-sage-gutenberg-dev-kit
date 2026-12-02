@@ -1,6 +1,6 @@
 ---
 name: gutenberg-editor-parity
-description: 'MANDATORY rules for every Gutenberg block in a Sage / Radicle / Acorn theme — the editor canvas must look exactly like the frontend and all content is edited directly on the canvas (FSE-style), the way core blocks work. Use whenever creating, editing, reviewing, or fixing a block, including every run of /sage-wp-toolkit:make-acorn-block and /sage-wp-toolkit:figma-to-block. Apply automatically, do not wait to be asked.'
+description: 'MANDATORY rules for every Gutenberg block in a Sage / Radicle / Acorn theme — the editor canvas must look exactly like the frontend and all content is edited directly on the canvas (FSE-style), the way core blocks work. Use whenever creating, editing, reviewing, or fixing a block, including every run of /wp-sage-gutenberg-dev-kit:make-acorn-block and /wp-sage-gutenberg-dev-kit:figma-to-block. Apply automatically, do not wait to be asked.'
 ---
 
 # Gutenberg Editor Parity — Sage / Acorn blocks (MANDATORY)

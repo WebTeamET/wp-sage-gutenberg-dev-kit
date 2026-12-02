@@ -1,4 +1,4 @@
-# Sage WP Toolkit
+# WP Sage Gutenberg Dev Kit
 
 Claude Code plugin for Sage 11 (Blade + Tailwind v4 + Vite + Acorn) WordPress theme projects.
 
@@ -15,10 +15,10 @@ Claude Code plugin for Sage 11 (Blade + Tailwind v4 + Vite + Acorn) WordPress th
 - `security-hardening` — **mandatory**: (A) nothing unauthenticated can write or inject (AJAX, REST, forms, script fields, block attributes); (B) PolinRider supply-chain defence with a read-only `scripts/supply-chain-scan.sh` that must pass before any npm/composer/build command.
 
 **Commands** (invoke explicitly):
-- `/sage-wp-toolkit:make-acorn-block` — scaffold a dynamic Gutenberg block from raw HTML + notes.
-- `/sage-wp-toolkit:figma-to-block` — scaffold a block from a Figma URL via Figma MCP.
-- `/sage-wp-toolkit:speed-optimize` — measure, fix and verify PageSpeed (target 95 mobile / 98 desktop) without changing layout or features.
-- `/sage-wp-toolkit:add-branding-section` — add a new settings section to a branding admin page, following the standard 5-layer pattern.
+- `/wp-sage-gutenberg-dev-kit:make-acorn-block` — scaffold a dynamic Gutenberg block from raw HTML + notes.
+- `/wp-sage-gutenberg-dev-kit:figma-to-block` — scaffold a block from a Figma URL via Figma MCP.
+- `/wp-sage-gutenberg-dev-kit:speed-optimize` — measure, fix and verify PageSpeed (target 95 mobile / 98 desktop) without changing layout or features.
+- `/wp-sage-gutenberg-dev-kit:add-branding-section` — add a new settings section to a branding admin page, following the standard 5-layer pattern.
 
 **Bundled MCP server:**
 - `figma` — Figma's remote MCP endpoint (`https://mcp.figma.com/mcp`) ships with the plugin. Each user authenticates their own Figma account via `/mcp` on first use — no shared tokens. `figma-to-block` refuses to run (with a "Figma is not connected" error) until this is authenticated.
@@ -28,8 +28,8 @@ Claude Code plugin for Sage 11 (Blade + Tailwind v4 + Vite + Acorn) WordPress th
 Run these two commands inside Claude Code, then restart it (fallback install, usage and troubleshooting are in the top-level `DOCUMENTATION.md`):
 
 ```
-/plugin marketplace add WebTeamET/wordpress-sage-toolkit
-/plugin install sage-wp-toolkit@wordpress-sage-toolkit
+/plugin marketplace add WebTeamET/wp-sage-gutenberg-dev-kit
+/plugin install wp-sage-gutenberg-dev-kit@wp-sage-gutenberg-dev-kit
 ```
 
 ## Per-project setup

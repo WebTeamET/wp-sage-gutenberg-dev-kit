@@ -12,7 +12,7 @@ proves, change as little as possible, prove nothing broke, and stop when the evi
 Arguments: `$ARGUMENTS` — an optional live URL, and the word `audit` for **measure-and-report only (no code changes)**.
 A request phrased as "status", "info" or "check" also means audit only.
 
-**Load the `sage-wp-toolkit:speed-optimization` skill first.** Its rules (evidence only, same look and behaviour,
+**Load the `wp-sage-gutenberg-dev-kit:speed-optimization` skill first.** Its rules (evidence only, same look and behaviour,
 order of work, anti-loop, timing) apply to every step below. Fix code patterns: its `references/fixes.md`.
 Measuring and verification: its `references/measure-and-verify.md`.
 Scripts: `S="${CLAUDE_PLUGIN_ROOT}/skills/speed-optimization/scripts"`.
@@ -80,7 +80,7 @@ Run the supply-chain scan before any `npm`/`composer` command: `bash "${CLAUDE_P
    write it in the state file and pass the same `--source=` for every later measurement so numbers compare.
    Only if it stops (quota used up, no Lighthouse), ask once with AskUserQuestion — **"Google's free PageSpeed limit is
    used up for now. How should we continue?"**:
-   - *Add a free API key (Recommended — under a minute, I'll guide you)* → follow the `sage-wp-toolkit:pagespeed-key` skill
+   - *Add a free API key (Recommended — under a minute, I'll guide you)* → follow the `wp-sage-gutenberg-dev-kit:pagespeed-key` skill
    - Install Lighthouse on this computer (`npm install -g lighthouse`, one time)
    - I'll run pagespeed.web.dev myself and share the scores (a screenshot is fine)
    Then continue with that choice. Don't retry the API in a loop.

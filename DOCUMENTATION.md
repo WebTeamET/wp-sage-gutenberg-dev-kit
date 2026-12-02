@@ -1,9 +1,9 @@
-# WordPress Sage Toolkit — Full Documentation
+# WP Sage Gutenberg Dev Kit — Full Documentation
 
-Everything about the `sage-wp-toolkit` Claude Code plugin in one place.
+Everything about the `wp-sage-gutenberg-dev-kit` Claude Code plugin in one place.
 New here? The 3-minute visual setup guide is [`README.md`](README.md). Come back to this file when you need detail.
 
-**Current version: 1.4.0** · Changes: [`CHANGELOG.md`](CHANGELOG.md)
+**Current version: 2.0.0** · Changes: [`CHANGELOG.md`](CHANGELOG.md)
 
 ## Contents
 
@@ -51,10 +51,10 @@ Claude loads these by itself when the task matches. You never call them by name.
 
 | Command | Use it to | Needs |
 |---|---|---|
-| `/sage-wp-toolkit:make-acorn-block` | Build a dynamic Gutenberg block (PHP class + Blade view + JSX editor + CSS) from HTML you paste. | A Sage / Acorn theme |
-| `/sage-wp-toolkit:figma-to-block` | Build a block from a Figma URL, then check it against a screenshot. | Figma connected (see [3.4](#34-connect-figma-only-for-figma-to-block)) |
-| `/sage-wp-toolkit:add-branding-section` | Add a settings section to the **Appearance → Branding** admin page (all 5 layers). | A theme that already has `app/Providers/BrandingServiceProvider.php` |
-| `/sage-wp-toolkit:speed-optimize` | Make a site as fast as possible (target PageSpeed 95 mobile / 98 desktop) with no change to layout or features. | Node.js 20+ (no API key needed) |
+| `/wp-sage-gutenberg-dev-kit:make-acorn-block` | Build a dynamic Gutenberg block (PHP class + Blade view + JSX editor + CSS) from HTML you paste. | A Sage / Acorn theme |
+| `/wp-sage-gutenberg-dev-kit:figma-to-block` | Build a block from a Figma URL, then check it against a screenshot. | Figma connected (see [3.4](#34-connect-figma-only-for-figma-to-block)) |
+| `/wp-sage-gutenberg-dev-kit:add-branding-section` | Add a settings section to the **Appearance → Branding** admin page (all 5 layers). | A theme that already has `app/Providers/BrandingServiceProvider.php` |
+| `/wp-sage-gutenberg-dev-kit:speed-optimize` | Make a site as fast as possible (target PageSpeed 95 mobile / 98 desktop) with no change to layout or features. | Node.js 20+ (no API key needed) |
 
 How to use each one: [section 5](#5-how-to-use-it).
 
@@ -67,7 +67,7 @@ load only when you ask for speed work, so they cost nothing otherwise.)
 
 - In any other project it prints nothing and costs nothing.
 - It is read-only: it only looks for `composer.json` files, uses no network and runs no project code.
-- To check it: start Claude Code in a Sage project and ask *"which sage-wp-toolkit rules are active?"*
+- To check it: start Claude Code in a Sage project and ask *"which wp-sage-gutenberg-dev-kit rules are active?"*
 
 ### 1.4 Bundled Figma connection
 
@@ -81,7 +81,7 @@ Figma account. No tokens are shared or stored in this repo.
 | What | Why |
 |---|---|
 | [Claude Code](https://claude.com/claude-code), recent version (`claude --version`) | Runs the plugin |
-| Access to `WebTeamET/wordpress-sage-toolkit` on GitHub | The repo is private, so ask a WebTeamET admin to add your GitHub account |
+| Access to `WebTeamET/wp-sage-gutenberg-dev-kit` on GitHub | The repo is private, so ask a WebTeamET admin to add your GitHub account |
 | [GitHub Desktop](https://desktop.github.com) | Only if the quick 2-command install fails with `Authentication failed` |
 | Node.js 20+ | For the helper scripts (block list, performance report, PageSpeed report) |
 | `bash` | Runs the security scan. Built into macOS and Linux; on Windows use **Git Bash** (comes with Git for Windows) or WSL |
@@ -96,11 +96,11 @@ Figma account. No tokens are shared or stored in this repo.
 Open Claude Code (any folder) and run:
 
 ```
-/plugin marketplace add WebTeamET/wordpress-sage-toolkit
+/plugin marketplace add WebTeamET/wp-sage-gutenberg-dev-kit
 ```
 
 ```
-/plugin install sage-wp-toolkit@wordpress-sage-toolkit
+/plugin install wp-sage-gutenberg-dev-kit@wp-sage-gutenberg-dev-kit
 ```
 
 1. The first command adds this repo as a plugin source (a "marketplace").
@@ -113,32 +113,32 @@ or a saved git credential). A normal GitHub password is **rejected**. If you see
 ### 3.2 Install with GitHub Desktop (if the 2 commands fail)
 
 1. Open GitHub Desktop and sign in: **Settings → Accounts → Sign in to GitHub.com** (Windows: **File → Options → Accounts**).
-2. **File → Clone Repository… → GitHub.com** tab → select `WebTeamET/wordpress-sage-toolkit`.
-3. **Local path:** choose a permanent folder, for example `~/Documents/wordpress-sage-toolkit`
-   (Windows: `C:\Users\<you>\Documents\wordpress-sage-toolkit`). Click **Clone**.
+2. **File → Clone Repository… → GitHub.com** tab → select `WebTeamET/wp-sage-gutenberg-dev-kit`.
+3. **Local path:** choose a permanent folder, for example `~/Documents/wp-sage-gutenberg-dev-kit`
+   (Windows: `C:\Users\<you>\Documents\wp-sage-gutenberg-dev-kit`). Click **Clone**.
 4. In Claude Code, run the same 2 commands, but with the folder path instead of the GitHub name:
 
    ```
-   /plugin marketplace add ~/Documents/wordpress-sage-toolkit
+   /plugin marketplace add ~/Documents/wp-sage-gutenberg-dev-kit
    ```
 
    ```
-   /plugin install sage-wp-toolkit@wordpress-sage-toolkit
+   /plugin install wp-sage-gutenberg-dev-kit@wp-sage-gutenberg-dev-kit
    ```
 
-   Windows: use the full path, e.g. `C:\Users\<you>\Documents\wordpress-sage-toolkit`.
+   Windows: use the full path, e.g. `C:\Users\<you>\Documents\wp-sage-gutenberg-dev-kit`.
 
 Keep this folder; don't move or delete it. Claude Code reads the plugin from it, and you update by pulling into it.
 
 Prefer the terminal? The same commands work outside Claude Code:
-`claude plugin marketplace add "<path or WebTeamET/wordpress-sage-toolkit>"` then
-`claude plugin install sage-wp-toolkit@wordpress-sage-toolkit --scope user`.
+`claude plugin marketplace add "<path or WebTeamET/wp-sage-gutenberg-dev-kit>"` then
+`claude plugin install wp-sage-gutenberg-dev-kit@wp-sage-gutenberg-dev-kit --scope user`.
 
 ### 3.3 Check it works
 
 1. Restart Claude Code.
-2. Type `/sage-wp-toolkit:` — the toolkit's commands should appear.
-3. Optional: run `/plugin` (or `claude plugin list` in a terminal) and check `sage-wp-toolkit` shows **Version 1.3.0**, **enabled**.
+2. Type `/wp-sage-gutenberg-dev-kit:` — the toolkit's commands should appear.
+3. Optional: run `/plugin` (or `claude plugin list` in a terminal) and check `wp-sage-gutenberg-dev-kit` shows **Version 2.0.0**, **enabled**.
 
 ### 3.4 Connect Figma (only for `figma-to-block`)
 
@@ -146,15 +146,20 @@ In Claude Code run `/mcp`, choose **figma** and sign in with your Figma account.
 
 ### 3.5 Moving from an older edition
 
-If you had the older `sage-wp-toolkit-local` folder edition or the original `sage-gutenberg-block-wp-toolkit`, remove it
-**before** installing so the two copies don't clash. Run in a terminal and ignore any "not found" messages:
+This toolkit used to be called `sage-wp-toolkit` (marketplaces `wordpress-sage-toolkit`, `sage-wp-toolkit-local`), and
+before that `sage-gutenberg-block-wp-toolkit`. If any of those is installed, remove it **before** installing, or both
+load at once and their rules clash. Run in a terminal and ignore any "not found" messages:
 
 ```bash
+claude plugin uninstall sage-wp-toolkit@wordpress-sage-toolkit --scope user
+claude plugin marketplace remove wordpress-sage-toolkit
 claude plugin uninstall sage-wp-toolkit@sage-wp-toolkit-local --scope user
 claude plugin marketplace remove sage-wp-toolkit-local
 claude plugin uninstall sage-wp-toolkit@sage-gutenberg-block-wp-toolkit --scope user
 claude plugin marketplace remove sage-gutenberg-block-wp-toolkit
 ```
+
+Then restart Claude Code and install as in 3.1. Your commands now start with `/wp-sage-gutenberg-dev-kit:`.
 
 ---
 
@@ -185,7 +190,7 @@ For normal tasks you don't need a command. Ask in plain words and the right skil
 ### 5.2 Build a block from HTML — `make-acorn-block`
 
 ```
-/sage-wp-toolkit:make-acorn-block hero-section
+/wp-sage-gutenberg-dev-kit:make-acorn-block hero-section
 ```
 
 1. Give a block name in kebab-case (e.g. `hero-section`). If you leave it out, Claude asks.
@@ -198,7 +203,7 @@ with the editor-parity check (build passes, block inserts without "invalid conte
 ### 5.3 Build a block from Figma — `figma-to-block`
 
 ```
-/sage-wp-toolkit:figma-to-block hero-section
+/wp-sage-gutenberg-dev-kit:figma-to-block hero-section
 ```
 
 1. Connect Figma first ([3.4](#34-connect-figma-only-for-figma-to-block)). Without it, the command stops with *"Figma is not connected"*.
@@ -209,7 +214,7 @@ with the editor-parity check (build passes, block inserts without "invalid conte
 ### 5.4 Add a Branding settings section — `add-branding-section`
 
 ```
-/sage-wp-toolkit:add-branding-section Add a Contact Info section with phone, email and address
+/wp-sage-gutenberg-dev-kit:add-branding-section Add a Contact Info section with phone, email and address
 ```
 
 Describe the section and its fields. Claude picks field names and types and adds all 5 layers: provider, getter,
@@ -218,7 +223,7 @@ AJAX save, admin UI and defaults. The theme must already have `app/Providers/Bra
 ### 5.5 Speed up a site — `speed-optimize`
 
 ```
-/sage-wp-toolkit:speed-optimize https://example.com
+/wp-sage-gutenberg-dev-kit:speed-optimize https://example.com
 ```
 
 Add `audit` at the end to only measure and report, with no code changes.
@@ -262,7 +267,7 @@ Not needed — it only gives you your own daily PageSpeed limit. **Free, no cred
 | **"is my PageSpeed key saved?"** | Shows yes/no (masked, e.g. `AIza…1a2B`). |
 | **"remove my PageSpeed key"** | Deletes it. |
 
-Same as `/sage-wp-toolkit:pagespeed-key` (with `status` or `remove`). The key is read from your clipboard, saved in a
+Same as `/wp-sage-gutenberg-dev-kit:pagespeed-key` (with `status` or `remove`). The key is read from your clipboard, saved in a
 private file only you can read (outside every project, never committed), and never shown in chat.
 **Logging out of Claude Code (`/logout`) deletes the saved key automatically**, so the next person adds their own.
 **Never paste a key into the chat** — if it happens, delete that key in Google Cloud and make a new one.
@@ -279,7 +284,7 @@ private file only you can read (outside every project, never committed), and nev
 | `skills/speed-optimization/scripts/speed-scan.sh [theme]` | Theme code hints for speed problems | `bash` |
 | `skills/speed-optimization/scripts/set-psi-key.sh [--status\|--remove]` | Saves the optional PageSpeed key safely | `bash`, `curl` |
 
-(Paths are inside `plugins/sage-wp-toolkit/` in your cloned folder.)
+(Paths are inside `plugins/wp-sage-gutenberg-dev-kit/` in your cloned folder.)
 
 ---
 
@@ -289,7 +294,7 @@ Run this **before** `npm install`, `npm ci`, `npm run dev|build` or `composer in
 It is read-only: it changes nothing, makes no network calls and runs no project code.
 
 ```bash
-bash "$HOME/Documents/wordpress-sage-toolkit/plugins/sage-wp-toolkit/skills/security-hardening/scripts/supply-chain-scan.sh" /path/to/theme
+bash "$HOME/Documents/wp-sage-gutenberg-dev-kit/plugins/wp-sage-gutenberg-dev-kit/skills/security-hardening/scripts/supply-chain-scan.sh" /path/to/theme
 ```
 
 | Exit code | Meaning |
@@ -307,8 +312,8 @@ bash "$HOME/Documents/wordpress-sage-toolkit/plugins/sage-wp-toolkit/skills/secu
 
 When someone pushes a new version:
 
-1. Only if you installed with GitHub Desktop (3.2): select `wordpress-sage-toolkit` → **Fetch origin** → **Pull origin**.
-2. In Claude Code run `/plugin marketplace update wordpress-sage-toolkit`
+1. Only if you installed with GitHub Desktop (3.2): select `wp-sage-gutenberg-dev-kit` → **Fetch origin** → **Pull origin**.
+2. In Claude Code run `/plugin marketplace update wp-sage-gutenberg-dev-kit`
 3. Restart Claude Code. `/plugin` shows the new version number.
 
 ---
@@ -319,22 +324,22 @@ When someone pushes a new version:
 |---|---|
 | `Authentication failed` / `Password authentication is not supported` | Your computer's git isn't signed in to GitHub. Use the GitHub Desktop install ([3.2](#32-install-with-github-desktop-if-the-2-commands-fail)). |
 | Repo isn't listed in GitHub Desktop's clone window | Your GitHub account doesn't have access yet. Ask a WebTeamET admin. |
-| `/sage-wp-toolkit:` commands don't appear | Restart Claude Code. Then check `claude plugin list` shows the plugin as **enabled**; if it is disabled, run `claude plugin enable sage-wp-toolkit@wordpress-sage-toolkit`. |
+| `/wp-sage-gutenberg-dev-kit:` commands don't appear | Restart Claude Code. Then check `claude plugin list` shows the plugin as **enabled**; if it is disabled, run `claude plugin enable wp-sage-gutenberg-dev-kit@wp-sage-gutenberg-dev-kit`. |
 | Two copies of the plugin / odd behaviour | An older edition is still installed. See [3.5](#35-moving-from-an-older-edition). |
 | `figma-to-block` says Figma is not connected | Run `/mcp` → **figma** → sign in. |
 | `speed-optimize` says *Quota exceeded* | Normal — Google's free no-key limit is shared and sometimes used up. The command switches to Lighthouse or asks how to continue. Optional: say "add my PageSpeed key" ([5.6](#56-pagespeed-api-key-optional)). |
 | `bash: command not found` on Windows | Run the scan from **Git Bash** or WSL instead of PowerShell or CMD. |
 | `node: command not found` | Install Node.js 20+ (LTS) from nodejs.org. Only the block-list and performance helpers need it. |
 | Startup rules don't appear in a Sage project | Start Claude Code from the project folder (or its parent), and check that the theme's `composer.json` requires `roots/acorn`. On Windows, Claude Code needs Git Bash installed to run hooks. |
-| Plugin stopped working after moving the cloned folder | Run `claude plugin marketplace remove wordpress-sage-toolkit`, then repeat [3.2](#32-install-with-github-desktop-if-the-2-commands-fail) with the new path. |
+| Plugin stopped working after moving the cloned folder | Run `claude plugin marketplace remove wp-sage-gutenberg-dev-kit`, then repeat [3.2](#32-install-with-github-desktop-if-the-2-commands-fail) with the new path. |
 
 ---
 
 ## 9. Uninstall
 
 ```bash
-claude plugin uninstall sage-wp-toolkit@wordpress-sage-toolkit --scope user
-claude plugin marketplace remove wordpress-sage-toolkit
+claude plugin uninstall wp-sage-gutenberg-dev-kit@wp-sage-gutenberg-dev-kit --scope user
+claude plugin marketplace remove wp-sage-gutenberg-dev-kit
 ```
 
 Then delete the cloned folder if you no longer need it.
@@ -345,11 +350,11 @@ Then delete the cloned folder if you no longer need it.
 
 ### 10.1 Making changes
 
-1. Edit the files in your cloned folder: skills are `plugins/sage-wp-toolkit/skills/<name>/SKILL.md` and commands are
-   `plugins/sage-wp-toolkit/commands/<name>.md`. Restart Claude Code to try the changes; the plugin is read from this folder.
+1. Edit the files in your cloned folder: skills are `plugins/wp-sage-gutenberg-dev-kit/skills/<name>/SKILL.md` and commands are
+   `plugins/wp-sage-gutenberg-dev-kit/commands/<name>.md`. Restart Claude Code to try the changes; the plugin is read from this folder.
 2. When a skill runs a bundled script, write the path as `${CLAUDE_PLUGIN_ROOT}/skills/<name>/scripts/<file>`, never a
    relative path. Relative paths break once the plugin is installed.
-3. Bump `version` in `plugins/sage-wp-toolkit/.claude-plugin/plugin.json` and add an entry to `CHANGELOG.md`.
+3. Bump `version` in `plugins/wp-sage-gutenberg-dev-kit/.claude-plugin/plugin.json` and add an entry to `CHANGELOG.md`.
    Update the version number in `README.md` and this file too.
 4. Check the manifests: `claude plugin validate .` (one warning about `contributors` is expected and harmless).
 5. Regenerate the checksum file from the repo root:
@@ -378,13 +383,13 @@ Create `plugins/<name>/` with its own `.claude-plugin/plugin.json`, then add an 
 ## 11. Repository structure
 
 ```
-wordpress-sage-toolkit/
-├── .claude-plugin/marketplace.json      # marketplace catalogue (name: wordpress-sage-toolkit)
+wp-sage-gutenberg-dev-kit/
+├── .claude-plugin/marketplace.json      # marketplace catalogue (name: wp-sage-gutenberg-dev-kit)
 ├── plugins/
-│   └── sage-wp-toolkit/
+│   └── wp-sage-gutenberg-dev-kit/
 │       ├── .claude-plugin/plugin.json   # plugin manifest + version
 │       ├── .mcp.json                    # bundled Figma MCP server
-│       ├── commands/                    # /sage-wp-toolkit:* slash commands (incl. speed-optimize)
+│       ├── commands/                    # /wp-sage-gutenberg-dev-kit:* slash commands (incl. speed-optimize)
 │       ├── hooks/                       # startup hook: loads core rules in Sage projects
 │       └── skills/                      # auto-loaded skills (+ references, scripts)
 ├── templates/CLAUDE.md.template         # per-project CLAUDE.md starting point

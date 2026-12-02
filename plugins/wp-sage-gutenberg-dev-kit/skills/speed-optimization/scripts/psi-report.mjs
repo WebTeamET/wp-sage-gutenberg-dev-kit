@@ -40,7 +40,7 @@ function usage() {
 }
 
 // Optional API key: env var first, then the private file written by set-psi-key.sh.
-const KEY_FILE = path.join(process.env.XDG_CONFIG_HOME || path.join(os.homedir(), '.config'), 'sage-wp-toolkit', 'psi-api-key');
+const KEY_FILE = path.join(process.env.XDG_CONFIG_HOME || path.join(os.homedir(), '.config'), 'wp-sage-gutenberg-dev-kit', 'psi-api-key');
 function apiKey() {
   if (process.env.PSI_API_KEY) return { key: process.env.PSI_API_KEY.trim(), from: 'PSI_API_KEY env var' };
   try {
@@ -277,7 +277,7 @@ if (args.urls.length) {
       console.error('    Ways to continue (pick one, then keep using it for before/after):\n'
         + '    1. Lighthouse on this computer: npm install -g lighthouse (ask the user first), then --source=lighthouse\n'
         + '    2. The user runs https://pagespeed.web.dev and shares the scores + top items (a screenshot is fine)\n'
-        + '    3. Optional: the user says "add my PageSpeed key" (sage-wp-toolkit:pagespeed-key skill — guided, under a minute)');
+        + '    3. Optional: the user says "add my PageSpeed key" (wp-sage-gutenberg-dev-kit:pagespeed-key skill — guided, under a minute)');
       process.exit(1);
     }
   }

@@ -1,12 +1,17 @@
 # Changelog
 
-All notable changes to the `sage-wp-toolkit` plugin. Versions match `plugins/sage-wp-toolkit/.claude-plugin/plugin.json`.
+All notable changes to the `wp-sage-gutenberg-dev-kit` plugin. Versions match `plugins/wp-sage-gutenberg-dev-kit/.claude-plugin/plugin.json`.
 
-## 1.4.0 — 2026-12-02
+## 2.0.0 — 2026-12-02
+
+**Renamed to `wp-sage-gutenberg-dev-kit`** (plugin, marketplace and repo `WebTeamET/wp-sage-gutenberg-dev-kit`), so it
+can't clash with older Sage toolkits still installed on teammates' machines. Commands now start with
+`/wp-sage-gutenberg-dev-kit:`. **Everyone reinstalls once:** remove the old toolkit (README → Install), then install the
+new one. Nothing else changes in how blocks, security or speed work.
 
 New: evidence-based speed optimization, built from what worked on real Sage / Radicle speed projects.
 
-- **New command `/sage-wp-toolkit:speed-optimize`.** Asks the project's workflow first (where to measure, how code
+- **New command `/wp-sage-gutenberg-dev-kit:speed-optimize`.** Asks the project's workflow first (where to measure, how code
   reaches live, how to release, whether third-party scripts may wait for the first interaction), then measures live,
   reads the PageSpeed/Lighthouse report, fixes only what the report proves, verifies nothing changed, and reports.
   `audit` argument = measure and report only.
@@ -17,7 +22,7 @@ New: evidence-based speed optimization, built from what worked on real Sage / Ra
 - **Three read-only scripts:** `psi-report.mjs` (PageSpeed median of 3 + ranked report evidence; reads local Lighthouse
   JSON too; no API key needed, falls back to local Lighthouse or pagespeed.web.dev when the free quota is used up),
   `measure-server.sh` (live TTFB + cache/cookie/compression headers), `speed-scan.sh` (theme code hints).
-- **New skill `pagespeed-key`** (optional). Say "add my PageSpeed key" (or `/sage-wp-toolkit:pagespeed-key`): Claude opens
+- **New skill `pagespeed-key`** (optional). Say "add my PageSpeed key" (or `/wp-sage-gutenberg-dev-kit:pagespeed-key`): Claude opens
   Google Cloud, gives 3 short steps, then reads the copied key from the clipboard, checks it with Google, saves it to a
   private file outside every project and never shows it. "remove my PageSpeed key" deletes it. Without a key
   everything still works; when the free shared quota runs out, measuring switches to local Lighthouse automatically

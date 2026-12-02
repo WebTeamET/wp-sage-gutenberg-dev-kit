@@ -1,6 +1,6 @@
 ---
 name: pagespeed-key
-description: 'Add, check or remove the optional PageSpeed API key for sage-wp-toolkit speed checks. Use ONLY when the user asks to add/save, check, or remove/delete their PageSpeed (API) key, or runs /sage-wp-toolkit:pagespeed-key.'
+description: 'Add, check or remove the optional PageSpeed API key for wp-sage-gutenberg-dev-kit speed checks. Use ONLY when the user asks to add/save, check, or remove/delete their PageSpeed (API) key, or runs /wp-sage-gutenberg-dev-kit:pagespeed-key.'
 ---
 
 # PageSpeed API key — add / check / remove (optional)

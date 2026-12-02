@@ -4,12 +4,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Toolkit rules (mandatory)
 
-This project uses the `sage-wp-toolkit` plugin (repo: WebTeamET/wordpress-sage-toolkit). Its startup hook loads the core rules
+This project uses the `wp-sage-gutenberg-dev-kit` plugin (repo: WebTeamET/wp-sage-gutenberg-dev-kit). Its startup hook loads the core rules
 automatically; these lines are a backup reminder. No exceptions:
 
-- **Any HTML / CSS / JS** → follow `sage-wp-toolkit:frontend-code-rules`.
-- **Any Gutenberg block** → follow `sage-wp-toolkit:gutenberg-editor-parity` (editor = frontend, inline RichText, InnerBlocks repeaters, sidebar = settings only).
-- **Any PHP that handles requests or prints data** → follow `sage-wp-toolkit:security-hardening`.
+- **Any HTML / CSS / JS** → follow `wp-sage-gutenberg-dev-kit:frontend-code-rules`.
+- **Any Gutenberg block** → follow `wp-sage-gutenberg-dev-kit:gutenberg-editor-parity` (editor = frontend, inline RichText, InnerBlocks repeaters, sidebar = settings only).
+- **Any PHP that handles requests or prints data** → follow `wp-sage-gutenberg-dev-kit:security-hardening`.
 - **Before `npm install|ci`, `npm run dev|build` or `composer install` after a pull, clone or unzip** → run the supply-chain scan; exit 1 = stop.
 - **ACF field groups / ACF JSON** → read the Safety rules in the `wordpress-sage-theme` skill's `references/acf.md` first.
 - Never put credentials or client personal data in code, commits or chat; use `[API_KEY]`-style placeholders.
@@ -89,8 +89,8 @@ Each block requires four files:
 | `resources/js/editor/my-block.block.jsx` | Gutenberg editor component (exports `name`, `title`, `attributes`, `edit`, `save`) |
 | `resources/css/app.css` + `editor.css` | Block styles must be added to **both** — `app.css` for frontend, `editor.css` for Gutenberg preview |
 
-To scaffold a new block, use `/sage-wp-toolkit:make-acorn-block` (from raw HTML) or `/sage-wp-toolkit:figma-to-block` (from a Figma URL).
-To add a branding-settings section, use `/sage-wp-toolkit:add-branding-section`.
+To scaffold a new block, use `/wp-sage-gutenberg-dev-kit:make-acorn-block` (from raw HTML) or `/wp-sage-gutenberg-dev-kit:figma-to-block` (from a Figma URL).
+To add a branding-settings section, use `/wp-sage-gutenberg-dev-kit:add-branding-section`.
 
 ### CSS architecture
 
@@ -99,11 +99,11 @@ To add a branding-settings section, use `/sage-wp-toolkit:add-branding-section`.
 
 `editor.css` mirrors all block CSS — required for Gutenberg editor preview parity.
 
-**Always reuse existing tokens — never hardcode hex or pixel values.** Full rules enforced by the `sage-wp-toolkit:frontend-code-rules` skill.
+**Always reuse existing tokens — never hardcode hex or pixel values.** Full rules enforced by the `wp-sage-gutenberg-dev-kit:frontend-code-rules` skill.
 
 ### BrandingServiceProvider pattern (if used)
 
-Site-wide config lives in `wp_options` keys prefixed `<OPTION_PREFIX>_*`. See `/sage-wp-toolkit:add-branding-section` for the pattern.
+Site-wide config lives in `wp_options` keys prefixed `<OPTION_PREFIX>_*`. See `/wp-sage-gutenberg-dev-kit:add-branding-section` for the pattern.
 
 ### Vite
 

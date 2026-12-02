@@ -1,13 +1,13 @@
 {
-  "name": "sage-wp-toolkit",
-  "displayName": "Sage WP Toolkit",
+  "name": "wp-sage-gutenberg-dev-kit",
+  "displayName": "WP Sage Gutenberg Dev Kit",
   "description": "Claude Code skills and commands for Sage 11 (Blade + Tailwind v4 + Vite + Acorn) WordPress theme development: Gutenberg block scaffolding from Figma or HTML with FSE-style editor parity (inline RichText, InnerBlocks), security hardening (no unauthenticated writes/injection, PolinRider supply-chain scan), branding-settings scaffolding, evidence-based PageSpeed optimization (speed-optimize), front-end code rules, and WP performance diagnostics.",
-  "version": "1.4.0",
+  "version": "2.0.0",
   "author": {
     "name": "Encircle Technologies"
   },
-  "homepage": "https://github.com/WebTeamET/wordpress-sage-toolkit",
-  "repository": "https://github.com/WebTeamET/wordpress-sage-toolkit",
+  "homepage": "https://github.com/WebTeamET/wp-sage-gutenberg-dev-kit",
+  "repository": "https://github.com/WebTeamET/wp-sage-gutenberg-dev-kit",
   "contributors": [
     {
       "name": "Nimesh Gorfad",

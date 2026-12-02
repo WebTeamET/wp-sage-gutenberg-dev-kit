@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# set-psi-key.sh — OPTIONAL. Save a Google PageSpeed Insights API key for /sage-wp-toolkit:speed-optimize.
+# set-psi-key.sh — OPTIONAL. Save a Google PageSpeed Insights API key for /wp-sage-gutenberg-dev-kit:speed-optimize.
 # Everything works without a key; a key only gives you your own daily quota instead of the shared free one.
 #
 # Safe by design:
 #   - reads the key from the clipboard (copy it first) or a hidden prompt — never from the command line
 #   - checks it with Google (key sent in a header, not in the URL)
-#   - stores it in ~/.config/sage-wp-toolkit/psi-api-key, readable only by you, outside every project (never committed)
+#   - stores it in ~/.config/wp-sage-gutenberg-dev-kit/psi-api-key, readable only by you, outside every project (never committed)
 #   - never prints the key (only a masked form like AIza…1a2B) and clears the clipboard after saving
 #
 #   bash set-psi-key.sh             save a key (copy it first)
@@ -15,7 +15,7 @@
 # Exit 0 = saved / status shown · 1 = not saved (reason printed) · 2 = usage error · 3 = no key on the clipboard
 set -u
 
-DIR="${XDG_CONFIG_HOME:-$HOME/.config}/sage-wp-toolkit"
+DIR="${XDG_CONFIG_HOME:-$HOME/.config}/wp-sage-gutenberg-dev-kit"
 FILE="$DIR/psi-api-key"
 KEY_RE='^AIza[0-9A-Za-z_-]{35}$'
 

@@ -1,6 +1,6 @@
 ---
 name: speed-optimization
-description: 'Sage/Radicle PageSpeed optimization playbook. Use ONLY when the user explicitly asks for a speed / PageSpeed optimization task on a site or page (e.g. "optimize PageSpeed of the whole site", "use the toolkit to make this site faster") or runs /sage-wp-toolkit:speed-optimize. Not for small edits the user dictates — do those exactly as asked.'
+description: 'Sage/Radicle PageSpeed optimization playbook. Use ONLY when the user explicitly asks for a speed / PageSpeed optimization task on a site or page (e.g. "optimize PageSpeed of the whole site", "use the toolkit to make this site faster") or runs /wp-sage-gutenberg-dev-kit:speed-optimize. Not for small edits the user dictates — do those exactly as asked.'
 ---
 
 # Speed Optimization — Sage / Radicle

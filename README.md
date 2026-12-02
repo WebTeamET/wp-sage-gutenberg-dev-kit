@@ -1,11 +1,11 @@
 <div align="center">
 
-# 🧰 WordPress Sage Toolkit
+# 🧰 WP Sage Gutenberg Dev Kit
 
 **A Claude Code plugin for Sage 11 WordPress themes**<br>
 Blocks that edit like the frontend · Secure PHP by default · PageSpeed tools
 
-![Version](https://img.shields.io/badge/version-1.4.0-e6261f?style=flat-square)
+![Version](https://img.shields.io/badge/version-2.0.0-e6261f?style=flat-square)
 ![Setup time](https://img.shields.io/badge/setup-3%20minutes-00a05a?style=flat-square)
 ![Works in](https://img.shields.io/badge/works%20in-Claude%20Code-0a5cff?style=flat-square)
 
@@ -33,14 +33,24 @@ flowchart LR
 
 ## 1️⃣ Install
 
+> [!WARNING]
+> **Had an older Sage toolkit?** (`sage-wp-toolkit`, `sage-gutenberg-block-wp-toolkit`, or `wordpress-sage-toolkit`)
+> Remove it first, or both will load and clash. Paste this into **Terminal** — “not found” messages are fine:
+>
+> ```bash
+> claude plugin uninstall sage-wp-toolkit@wordpress-sage-toolkit --scope user; claude plugin marketplace remove wordpress-sage-toolkit
+> claude plugin uninstall sage-wp-toolkit@sage-wp-toolkit-local --scope user; claude plugin marketplace remove sage-wp-toolkit-local
+> claude plugin uninstall sage-wp-toolkit@sage-gutenberg-block-wp-toolkit --scope user; claude plugin marketplace remove sage-gutenberg-block-wp-toolkit
+> ```
+
 Open Claude Code (any folder) and run these two commands, one after the other — use the copy button on each box:
 
 ```
-/plugin marketplace add WebTeamET/wordpress-sage-toolkit
+/plugin marketplace add WebTeamET/wp-sage-gutenberg-dev-kit
 ```
 
 ```
-/plugin install sage-wp-toolkit@wordpress-sage-toolkit
+/plugin install wp-sage-gutenberg-dev-kit@wp-sage-gutenberg-dev-kit
 ```
 
 That installs everything — block tools, security rules, speed tools and the Figma connection — for every project on
@@ -53,18 +63,18 @@ your computer.
 
 Your computer isn't signed in to GitHub yet. Use GitHub Desktop instead:
 
-1. In [GitHub Desktop](https://desktop.github.com): **File → Clone Repository** → pick `WebTeamET/wordpress-sage-toolkit` → save it in **Documents**.
+1. In [GitHub Desktop](https://desktop.github.com): **File → Clone Repository** → pick `WebTeamET/wp-sage-gutenberg-dev-kit` → save it in **Documents**.
 2. Run the same two commands, with the folder instead of the GitHub name:
 
 ```
-/plugin marketplace add ~/Documents/wordpress-sage-toolkit
+/plugin marketplace add ~/Documents/wp-sage-gutenberg-dev-kit
 ```
 
 ```
-/plugin install sage-wp-toolkit@wordpress-sage-toolkit
+/plugin install wp-sage-gutenberg-dev-kit@wp-sage-gutenberg-dev-kit
 ```
 
-Windows: use the full path, e.g. `C:\Users\you\Documents\wordpress-sage-toolkit`. Don't move the folder later.
+Windows: use the full path, e.g. `C:\Users\you\Documents\wp-sage-gutenberg-dev-kit`. Don't move the folder later.
 
 </details>
 
@@ -75,7 +85,7 @@ Windows: use the full path, e.g. `C:\Users\you\Documents\wordpress-sage-toolkit`
 Restart Claude Code and type:
 
 ```
-/sage-wp-toolkit:
+/wp-sage-gutenberg-dev-kit:
 ```
 
 If the toolkit's commands pop up, you're done. ✅
@@ -92,10 +102,10 @@ on by themselves.
 
 | Type this | To |
 |---|---|
-| `/sage-wp-toolkit:make-acorn-block` | Build a block from HTML you paste |
-| `/sage-wp-toolkit:figma-to-block` | Build a block from a Figma link |
-| `/sage-wp-toolkit:add-branding-section` | Add a section to **Appearance → Branding** |
-| `/sage-wp-toolkit:speed-optimize` | Make the site faster without changing its look or features |
+| `/wp-sage-gutenberg-dev-kit:make-acorn-block` | Build a block from HTML you paste |
+| `/wp-sage-gutenberg-dev-kit:figma-to-block` | Build a block from a Figma link |
+| `/wp-sage-gutenberg-dev-kit:add-branding-section` | Add a section to **Appearance → Branding** |
+| `/wp-sage-gutenberg-dev-kit:speed-optimize` | Make the site faster without changing its look or features |
 
 > [!NOTE]
 > Speed tools stay asleep — zero tokens — until you ask for speed work.
@@ -124,7 +134,7 @@ The key is never shown, and it's deleted automatically when you log out of Claud
 When the team ships a new version, run this, then restart Claude Code:
 
 ```
-/plugin marketplace update wordpress-sage-toolkit
+/plugin marketplace update wp-sage-gutenberg-dev-kit
 ```
 
 Installed with GitHub Desktop? Click **Pull origin** there first.
@@ -134,8 +144,8 @@ Installed with GitHub Desktop? Click **Pull origin** there first.
 ## 🛟 Something not working?
 
 <details>
-<summary>The <code>/sage-wp-toolkit:</code> commands don't appear</summary>
-<br>Restart Claude Code. Still missing? Run <code>/plugin</code> and make sure <b>sage-wp-toolkit</b> is enabled.
+<summary>The <code>/wp-sage-gutenberg-dev-kit:</code> commands don't appear</summary>
+<br>Restart Claude Code. Still missing? Run <code>/plugin</code> and make sure <b>wp-sage-gutenberg-dev-kit</b> is enabled.
 </details>
 
 <details>
