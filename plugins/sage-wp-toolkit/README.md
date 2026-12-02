@@ -22,11 +22,11 @@ Claude Code plugin for Sage 11 (Blade + Tailwind v4 + Vite + Acorn) WordPress th
 
 ## Install
 
-Clone the repo with GitHub Desktop, then install from the cloned folder (full steps, Windows notes and troubleshooting are in the top-level `README.md`):
+Run these two commands inside Claude Code, then restart it (fallback install, usage and troubleshooting are in the top-level `DOCUMENTATION.md`):
 
 ```
-claude plugin marketplace add "/path/to/wordpress-sage-toolkit"
-claude plugin install sage-wp-toolkit@wordpress-sage-toolkit --scope user
+/plugin marketplace add WebTeamET/wordpress-sage-toolkit
+/plugin install sage-wp-toolkit@wordpress-sage-toolkit
 ```
 
 ## Per-project setup

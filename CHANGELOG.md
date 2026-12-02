@@ -2,6 +2,12 @@
 
 All notable changes to the `sage-wp-toolkit` plugin. Versions match `plugins/sage-wp-toolkit/.claude-plugin/plugin.json`.
 
+## Unreleased
+
+- **Docs:** `README.md` is now a short install guide (requirements, 3 install steps, commands, update).
+  All detail — project setup, how to use each command, security scan, troubleshooting, uninstall, maintainer notes —
+  moved to the new `DOCUMENTATION.md`, linked from the README.
+
 ## 1.3.0 — 2026-12-01
 
 Rules now switch on by themselves on every teammate's PC, instead of waiting for Claude to pick the right skill.

@@ -1,11 +1,12 @@
 eb3147aaf5eb02d6007c580a6df369d25095bddaef02217c11e89a7d4db21b11  ./.claude-plugin/marketplace.json
 1d30d155e110d47cc8180339fab102b93517993e6389135ca1f01f75c3ba657a  ./.gitattributes
 07097e8b8e33df45053c05aeec4006a31c79cd114ef9f13c7c8cfc6a7e4c6ee5  ./.gitignore
-3ee1399a24a0b71d6b2bb56031931fae63cf6c20a6f3965865711f14f8d8d6c9  ./CHANGELOG.md
-cf68c8425ef395b597a46c81bb8fa72d33b10ce4b48814566f75b6e7f62e3361  ./README.md
+96dfbaef67b176ff1c567e738061d98fdc49b15505e8f1476644b646b7a9f9b1  ./CHANGELOG.md
+9e904b6c81239b5513fa14788cefc0874fcfc6e8e72687ca64de64d4cfa1248a  ./DOCUMENTATION.md
+7d9a8f1787bd64d858aad8d60cca907476f254c60cc287d378a00ad86d07e002  ./README.md
 c009340cb5db607bc10b6925085aa01300e4d075bff5b33ffa74e057a7efbd99  ./plugins/sage-wp-toolkit/.claude-plugin/plugin.json
 719b51ce7c565fd5ed49ad6537112d71a0ba8dccc10b94ecce43403b8025e000  ./plugins/sage-wp-toolkit/.mcp.json
-5a1ba0ff7327d5a8711b8d6bbcb54c43dd9d8698d754028830d508bc06781994  ./plugins/sage-wp-toolkit/README.md
+45159b0b4c8b8efff54c4c63e52cea24324eb3e2faa2542928621fd279dada82  ./plugins/sage-wp-toolkit/README.md
 72116ee799d017f9c70735e41ce39426294dd8700f6dc9e3aa5092b6a923c6d5  ./plugins/sage-wp-toolkit/commands/add-branding-section.md
 765539a007817c74ba9fb943bc29ee4e8962db7c028a3cbb4a9d646dca679cb5  ./plugins/sage-wp-toolkit/commands/figma-to-block.md
 96510931151ef722fffb50f0ec1cbafafc7b31f2cea58bff74bc1da1b7a0a872  ./plugins/sage-wp-toolkit/commands/make-acorn-block.md
