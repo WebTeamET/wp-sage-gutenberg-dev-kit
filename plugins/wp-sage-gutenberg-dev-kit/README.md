@@ -28,7 +28,7 @@ Claude Code plugin for Sage 11 (Blade + Tailwind v4 + Vite + Acorn) WordPress th
 Run these two commands inside Claude Code, then restart it (fallback install, usage and troubleshooting are in the top-level `DOCUMENTATION.md`):
 
 ```
-/plugin marketplace add WebTeamET/wp-sage-gutenberg-dev-kit
+/plugin marketplace add https://github.com/WebTeamET/wp-sage-gutenberg-dev-kit.git
 /plugin install wp-sage-gutenberg-dev-kit@wp-sage-gutenberg-dev-kit
 ```
 

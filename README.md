@@ -26,8 +26,15 @@ flowchart LR
 ```
 
 > [!IMPORTANT]
-> **Before you start:** [Claude Code](https://claude.com/claude-code) is installed, and your GitHub account can see
-> this repo. No access? Ask a WebTeamET admin.
+> **Before you start (private repo):**
+> 1. [Claude Code](https://claude.com/claude-code) is installed.
+> 2. Your GitHub account has access to this repo — no access? Ask a WebTeamET admin.
+> 3. Your computer is signed in to GitHub **once** (so install and auto-update can download):
+>    ```bash
+>    brew install gh && gh auth login && gh auth setup-git
+>    ```
+>    Windows: install [GitHub CLI](https://cli.github.com), then run `gh auth login` and `gh auth setup-git`.
+>    Rather not? Use the GitHub Desktop way under step 1.
 
 ---
 
@@ -46,7 +53,7 @@ flowchart LR
 Open Claude Code (any folder) and run these two commands, one after the other — use the copy button on each box:
 
 ```
-/plugin marketplace add WebTeamET/wp-sage-gutenberg-dev-kit
+/plugin marketplace add https://github.com/WebTeamET/wp-sage-gutenberg-dev-kit.git
 ```
 
 ```
@@ -57,14 +64,15 @@ That installs everything — block tools, security rules, speed tools and the Fi
 your computer.
 
 <details>
-<summary><b>Got “Authentication failed”?</b> Click here.</summary>
+<summary><b>Got “Authentication failed” / “Repository not found”?</b> Click here.</summary>
 
 <br>
 
-Your computer isn't signed in to GitHub yet. Use GitHub Desktop instead:
+Your computer isn't signed in to GitHub (see *Before you start*), or your account has no access yet. Without signing in,
+use GitHub Desktop instead:
 
 1. In [GitHub Desktop](https://desktop.github.com): **File → Clone Repository** → pick `WebTeamET/wp-sage-gutenberg-dev-kit` → save it in **Documents**.
-2. Run the same two commands, with the folder instead of the GitHub name:
+2. Run the same two commands, with the folder instead of the GitHub address:
 
 ```
 /plugin marketplace add ~/Documents/wp-sage-gutenberg-dev-kit
@@ -88,7 +96,10 @@ Restart Claude Code and type:
 /wp-sage-gutenberg-dev-kit:
 ```
 
-If the toolkit's commands pop up, you're done. ✅
+If the toolkit's commands pop up, you're installed. ✅
+
+**Last thing — turn on auto-updates (one time, 10 seconds):** type `/plugin` → **Marketplaces** →
+**wp-sage-gutenberg-dev-kit** → turn on **auto-update**. From now on Claude Code fetches new versions by itself.
 
 > [!TIP]
 > **Building blocks from Figma?** Run `/mcp` → choose **figma** → sign in with your own Figma account. One time only.
@@ -131,13 +142,26 @@ The key is never shown, and it's deleted automatically when you log out of Claud
 
 ## 4️⃣ Update
 
-When the team ships a new version, run this, then restart Claude Code:
+**With auto-update on (step 2): nothing to do.** When a new version is out, Claude Code updates at start-up and tells you:
+
+> Plugin updated: wp-sage-gutenberg-dev-kit · Run `/reload-plugins` to apply
+
+Type `/reload-plugins` (or just restart). Done.
+
+<details>
+<summary>Auto-update off, or installed with GitHub Desktop?</summary>
+
+<br>
+
+Run this, then restart Claude Code:
 
 ```
 /plugin marketplace update wp-sage-gutenberg-dev-kit
 ```
 
 Installed with GitHub Desktop? Click **Pull origin** there first.
+
+</details>
 
 ---
 
@@ -149,13 +173,13 @@ Installed with GitHub Desktop? Click **Pull origin** there first.
 </details>
 
 <details>
-<summary>“Authentication failed”</summary>
-<br>Use the GitHub Desktop way under step 1 (click “Got Authentication failed?”).
+<summary>“Authentication failed” or “Repository not found”</summary>
+<br>Sign in once (see <i>Before you start</i>), or use the GitHub Desktop way under step 1.
 </details>
 
 <details>
-<summary>I can't see this repo in GitHub</summary>
-<br>Your account has no access yet — ask a WebTeamET admin.
+<summary>I can't see this repo on GitHub</summary>
+<br>Your account has no access yet — ask a WebTeamET admin to add you (Read access is enough).
 </details>
 
 <details>

@@ -2,11 +2,11 @@
 1d30d155e110d47cc8180339fab102b93517993e6389135ca1f01f75c3ba657a  ./.gitattributes
 07097e8b8e33df45053c05aeec4006a31c79cd114ef9f13c7c8cfc6a7e4c6ee5  ./.gitignore
 64480930b3e7fe945d4bb5569166b7310d1f00fded63c758521834593c3f5727  ./CHANGELOG.md
-2c5148d1c387cec5080b2d065b5060e869da3bdeeed0640af2a260d042cac382  ./DOCUMENTATION.md
-d8ecea40f30fa7e961d8b0f99c8ab35fb7f667ea57f937c4a7666ac25f2680a5  ./README.md
+a60c876947612291f3888c05f8037288efa3c14420c4ca062c88689d01367621  ./DOCUMENTATION.md
+09ab8ba15f83789030d268f27f8c8edc4d37738cc64c041267c5e104a548b11e  ./README.md
 ed4b6e16e5609e9ec0ad5a29c3553b47d2c5a906cf0b1af9c51267383e05e6a1  ./plugins/wp-sage-gutenberg-dev-kit/.claude-plugin/plugin.json
 719b51ce7c565fd5ed49ad6537112d71a0ba8dccc10b94ecce43403b8025e000  ./plugins/wp-sage-gutenberg-dev-kit/.mcp.json
-9210950b0c2867f2e8b192bd1f2241e757870e868e7dc36498b97193b6cbb03a  ./plugins/wp-sage-gutenberg-dev-kit/README.md
+2386f4b944fdffc56675ab4ab5d4d4d5ecd7b53b24a8e7bb3def9a258f270d74  ./plugins/wp-sage-gutenberg-dev-kit/README.md
 72116ee799d017f9c70735e41ce39426294dd8700f6dc9e3aa5092b6a923c6d5  ./plugins/wp-sage-gutenberg-dev-kit/commands/add-branding-section.md
 765539a007817c74ba9fb943bc29ee4e8962db7c028a3cbb4a9d646dca679cb5  ./plugins/wp-sage-gutenberg-dev-kit/commands/figma-to-block.md
 96510931151ef722fffb50f0ec1cbafafc7b31f2cea58bff74bc1da1b7a0a872  ./plugins/wp-sage-gutenberg-dev-kit/commands/make-acorn-block.md

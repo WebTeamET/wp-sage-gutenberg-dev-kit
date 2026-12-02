@@ -81,8 +81,8 @@ Figma account. No tokens are shared or stored in this repo.
 | What | Why |
 |---|---|
 | [Claude Code](https://claude.com/claude-code), recent version (`claude --version`) | Runs the plugin |
-| Access to `WebTeamET/wp-sage-gutenberg-dev-kit` on GitHub | The repo is private, so ask a WebTeamET admin to add your GitHub account |
-| [GitHub Desktop](https://desktop.github.com) | Only if the quick 2-command install fails with `Authentication failed` |
+| Access to `WebTeamET/wp-sage-gutenberg-dev-kit` on GitHub | The repo is private: ask a WebTeamET admin to add your GitHub account (Read is enough) |
+| A one-time GitHub sign-in on your computer: [GitHub CLI](https://cli.github.com) → `gh auth login` + `gh auth setup-git` | Lets install and auto-update download the private repo. Or skip it and use GitHub Desktop (3.2) |
 | Node.js 20+ | For the helper scripts (block list, performance report, PageSpeed report) |
 | `bash` | Runs the security scan. Built into macOS and Linux; on Windows use **Git Bash** (comes with Git for Windows) or WSL |
 | PHP 8.2+ and Composer | For the theme projects you work on, not for the plugin itself |
@@ -96,7 +96,7 @@ Figma account. No tokens are shared or stored in this repo.
 Open Claude Code (any folder) and run:
 
 ```
-/plugin marketplace add WebTeamET/wp-sage-gutenberg-dev-kit
+/plugin marketplace add https://github.com/WebTeamET/wp-sage-gutenberg-dev-kit.git
 ```
 
 ```
@@ -107,16 +107,16 @@ Open Claude Code (any folder) and run:
 2. The second command installs the toolkit — all skills, commands, the startup hook and the Figma connection.
 3. Restart Claude Code. Done — it now works in every project on your computer.
 
-Because the repo is private, your computer must already be signed in to GitHub (GitHub CLI `gh auth login`, an SSH key,
-or a saved git credential). A normal GitHub password is **rejected**. If you see `Authentication failed`, use 3.2.
+The repo is private, so your computer must be signed in to GitHub once — easiest: `gh auth login` then `gh auth setup-git`
+(GitHub CLI). A normal GitHub password is **rejected**. `Authentication failed` / `Repository not found`? Sign in, or use 3.2.
 
-### 3.2 Install with GitHub Desktop (if the 2 commands fail)
+### 3.2 Install from a folder (no sign-in needed: GitHub Desktop)
 
-1. Open GitHub Desktop and sign in: **Settings → Accounts → Sign in to GitHub.com** (Windows: **File → Options → Accounts**).
-2. **File → Clone Repository… → GitHub.com** tab → select `WebTeamET/wp-sage-gutenberg-dev-kit`.
-3. **Local path:** choose a permanent folder, for example `~/Documents/wp-sage-gutenberg-dev-kit`
-   (Windows: `C:\Users\<you>\Documents\wp-sage-gutenberg-dev-kit`). Click **Clone**.
-4. In Claude Code, run the same 2 commands, but with the folder path instead of the GitHub name:
+1. In GitHub Desktop, sign in (**Settings → Accounts**; Windows: **File → Options → Accounts**), then **File → Clone
+   Repository → GitHub.com** → `WebTeamET/wp-sage-gutenberg-dev-kit` → a permanent folder, e.g.
+   `~/Documents/wp-sage-gutenberg-dev-kit` (Windows: `C:\Users\<you>\Documents\wp-sage-gutenberg-dev-kit`) → **Clone**.
+   (Also fine for testing local changes: any folder with the code, e.g. a ZIP from **Code → Download ZIP**.)
+2. In Claude Code, run the same 2 commands, but with the folder path instead of the GitHub name:
 
    ```
    /plugin marketplace add ~/Documents/wp-sage-gutenberg-dev-kit
@@ -128,7 +128,7 @@ or a saved git credential). A normal GitHub password is **rejected**. If you see
 
    Windows: use the full path, e.g. `C:\Users\<you>\Documents\wp-sage-gutenberg-dev-kit`.
 
-Keep this folder; don't move or delete it. Claude Code reads the plugin from it, and you update by pulling into it.
+Keep this folder; don't move or delete it. Claude Code reads the plugin from it; update by pulling into it (a ZIP has to be downloaded again).
 
 Prefer the terminal? The same commands work outside Claude Code:
 `claude plugin marketplace add "<path or WebTeamET/wp-sage-gutenberg-dev-kit>"` then
@@ -310,11 +310,18 @@ bash "$HOME/Documents/wp-sage-gutenberg-dev-kit/plugins/wp-sage-gutenberg-dev-ki
 
 ## 7. Getting updates
 
-When someone pushes a new version:
+**Turn on auto-update once:** `/plugin` → **Marketplaces** → **wp-sage-gutenberg-dev-kit** → enable **auto-update**
+(it is off by default for team plugins). Then, at each start, Claude Code fetches the new version and shows
+*"Plugin updated: wp-sage-gutenberg-dev-kit · Run /reload-plugins to apply"*.
 
-1. Only if you installed with GitHub Desktop (3.2): select `wp-sage-gutenberg-dev-kit` → **Fetch origin** → **Pull origin**.
+Without auto-update, or for a folder install:
+
+1. Folder install with GitHub Desktop: select the repo → **Fetch origin** → **Pull origin**.
 2. In Claude Code run `/plugin marketplace update wp-sage-gutenberg-dev-kit`
-3. Restart Claude Code. `/plugin` shows the new version number.
+3. Restart Claude Code (or `/reload-plugins`). `/plugin` shows the new version number.
+
+Private repo: auto-update runs in the background with your saved GitHub sign-in (`gh auth setup-git`). Without it,
+update manually as above.
 
 ---
 
@@ -322,7 +329,7 @@ When someone pushes a new version:
 
 | Problem | Fix |
 |---|---|
-| `Authentication failed` / `Password authentication is not supported` | Your computer's git isn't signed in to GitHub. Use the GitHub Desktop install ([3.2](#32-install-with-github-desktop-if-the-2-commands-fail)). |
+| `Authentication failed` / `Repository not found` | Your computer isn't signed in to GitHub (`gh auth login` + `gh auth setup-git`), or your account has no access yet. Or use the GitHub Desktop install ([3.2](#32-install-from-a-folder-no-sign-in-needed-github-desktop)). |
 | Repo isn't listed in GitHub Desktop's clone window | Your GitHub account doesn't have access yet. Ask a WebTeamET admin. |
 | `/wp-sage-gutenberg-dev-kit:` commands don't appear | Restart Claude Code. Then check `claude plugin list` shows the plugin as **enabled**; if it is disabled, run `claude plugin enable wp-sage-gutenberg-dev-kit@wp-sage-gutenberg-dev-kit`. |
 | Two copies of the plugin / odd behaviour | An older edition is still installed. See [3.5](#35-moving-from-an-older-edition). |
@@ -331,7 +338,7 @@ When someone pushes a new version:
 | `bash: command not found` on Windows | Run the scan from **Git Bash** or WSL instead of PowerShell or CMD. |
 | `node: command not found` | Install Node.js 20+ (LTS) from nodejs.org. Only the block-list and performance helpers need it. |
 | Startup rules don't appear in a Sage project | Start Claude Code from the project folder (or its parent), and check that the theme's `composer.json` requires `roots/acorn`. On Windows, Claude Code needs Git Bash installed to run hooks. |
-| Plugin stopped working after moving the cloned folder | Run `claude plugin marketplace remove wp-sage-gutenberg-dev-kit`, then repeat [3.2](#32-install-with-github-desktop-if-the-2-commands-fail) with the new path. |
+| Plugin stopped working after moving the cloned folder | Run `claude plugin marketplace remove wp-sage-gutenberg-dev-kit`, then repeat [3.2](#32-install-from-a-folder-no-sign-in-needed-github-desktop) with the new path. |
 
 ---
 
@@ -355,6 +362,7 @@ Then delete the cloned folder if you no longer need it.
 2. When a skill runs a bundled script, write the path as `${CLAUDE_PLUGIN_ROOT}/skills/<name>/scripts/<file>`, never a
    relative path. Relative paths break once the plugin is installed.
 3. Bump `version` in `plugins/wp-sage-gutenberg-dev-kit/.claude-plugin/plugin.json` and add an entry to `CHANGELOG.md`.
+   **Always bump the version** — without a new version number, teammates' auto-update does not deliver the change.
    Update the version number in `README.md` and this file too.
 4. Check the manifests: `claude plugin validate .` (one warning about `contributors` is expected and harmless).
 5. Regenerate the checksum file from the repo root:
