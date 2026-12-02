@@ -81,8 +81,6 @@ Figma account. No tokens are shared or stored in this repo.
 | What | Why |
 |---|---|
 | [Claude Code](https://claude.com/claude-code), recent version (`claude --version`) | Runs the plugin |
-| Access to `WebTeamET/wp-sage-gutenberg-dev-kit` on GitHub | The repo is private: ask a WebTeamET admin to add your GitHub account (Read is enough) |
-| A one-time GitHub sign-in on your computer: [GitHub CLI](https://cli.github.com) → `gh auth login` + `gh auth setup-git` | Lets install and auto-update download the private repo. Or skip it and use GitHub Desktop (3.2) |
 | Node.js 20+ | For the helper scripts (block list, performance report, PageSpeed report) |
 | `bash` | Runs the security scan. Built into macOS and Linux; on Windows use **Git Bash** (comes with Git for Windows) or WSL |
 | PHP 8.2+ and Composer | For the theme projects you work on, not for the plugin itself |
@@ -107,15 +105,17 @@ Open Claude Code (any folder) and run:
 2. The second command installs the toolkit — all skills, commands, the startup hook and the Figma connection.
 3. Restart Claude Code. Done — it now works in every project on your computer.
 
-The repo is private, so your computer must be signed in to GitHub once — easiest: `gh auth login` then `gh auth setup-git`
-(GitHub CLI). A normal GitHub password is **rejected**. `Authentication failed` / `Repository not found`? Sign in, or use 3.2.
+The repo is public, so no GitHub account or sign-in is needed. This is the recommended install for everyone, because
+it's the one that auto-updates.
 
-### 3.2 Install from a folder (no sign-in needed: GitHub Desktop)
+### 3.2 Install from a folder (for testing local changes)
 
-1. In GitHub Desktop, sign in (**Settings → Accounts**; Windows: **File → Options → Accounts**), then **File → Clone
-   Repository → GitHub.com** → `WebTeamET/wp-sage-gutenberg-dev-kit` → a permanent folder, e.g.
-   `~/Documents/wp-sage-gutenberg-dev-kit` (Windows: `C:\Users\<you>\Documents\wp-sage-gutenberg-dev-kit`) → **Clone**.
-   (Also fine for testing local changes: any folder with the code, e.g. a ZIP from **Code → Download ZIP**.)
+Most people won't need this. It's handy for maintainers who want to try changes before they're pushed.
+
+1. Get a copy of the code in a permanent folder, e.g. `~/Documents/wp-sage-gutenberg-dev-kit`
+   (Windows: `C:\Users\<you>\Documents\wp-sage-gutenberg-dev-kit`). Clone it with GitHub Desktop
+   (**File → Clone Repository → URL** → `https://github.com/WebTeamET/wp-sage-gutenberg-dev-kit`) or `git clone`,
+   or download a ZIP from **Code → Download ZIP**.
 2. In Claude Code, run the same 2 commands, but with the folder path instead of the GitHub name:
 
    ```
@@ -129,6 +129,7 @@ The repo is private, so your computer must be signed in to GitHub once — easie
    Windows: use the full path, e.g. `C:\Users\<you>\Documents\wp-sage-gutenberg-dev-kit`.
 
 Keep this folder; don't move or delete it. Claude Code reads the plugin from it; update by pulling into it (a ZIP has to be downloaded again).
+A folder install doesn't auto-update. To switch back to the normal install, uninstall it ([9](#9-uninstall)) and follow 3.1.
 
 Prefer the terminal? The same commands work outside Claude Code:
 `claude plugin marketplace add "<path or WebTeamET/wp-sage-gutenberg-dev-kit>"` then
@@ -316,12 +317,9 @@ bash "$HOME/Documents/wp-sage-gutenberg-dev-kit/plugins/wp-sage-gutenberg-dev-ki
 
 Without auto-update, or for a folder install:
 
-1. Folder install with GitHub Desktop: select the repo → **Fetch origin** → **Pull origin**.
+1. Folder install only: pull the latest code into the folder first (GitHub Desktop: **Fetch origin** → **Pull origin**).
 2. In Claude Code run `/plugin marketplace update wp-sage-gutenberg-dev-kit`
 3. Restart Claude Code (or `/reload-plugins`). `/plugin` shows the new version number.
-
-Private repo: auto-update runs in the background with your saved GitHub sign-in (`gh auth setup-git`). Without it,
-update manually as above.
 
 ---
 
@@ -329,8 +327,7 @@ update manually as above.
 
 | Problem | Fix |
 |---|---|
-| `Authentication failed` / `Repository not found` | Your computer isn't signed in to GitHub (`gh auth login` + `gh auth setup-git`), or your account has no access yet. Or use the GitHub Desktop install ([3.2](#32-install-from-a-folder-no-sign-in-needed-github-desktop)). |
-| Repo isn't listed in GitHub Desktop's clone window | Your GitHub account doesn't have access yet. Ask a WebTeamET admin. |
+| Install says it couldn't download (`Repository not found`, clone failed) | Check you're online and copy the command again so the address is exact. |
 | `/wp-sage-gutenberg-dev-kit:` commands don't appear | Restart Claude Code. Then check `claude plugin list` shows the plugin as **enabled**; if it is disabled, run `claude plugin enable wp-sage-gutenberg-dev-kit@wp-sage-gutenberg-dev-kit`. |
 | Two copies of the plugin / odd behaviour | An older edition is still installed. See [3.5](#35-moving-from-an-older-edition). |
 | `figma-to-block` says Figma is not connected | Run `/mcp` → **figma** → sign in. |
@@ -338,7 +335,7 @@ update manually as above.
 | `bash: command not found` on Windows | Run the scan from **Git Bash** or WSL instead of PowerShell or CMD. |
 | `node: command not found` | Install Node.js 20+ (LTS) from nodejs.org. Only the block-list and performance helpers need it. |
 | Startup rules don't appear in a Sage project | Start Claude Code from the project folder (or its parent), and check that the theme's `composer.json` requires `roots/acorn`. On Windows, Claude Code needs Git Bash installed to run hooks. |
-| Plugin stopped working after moving the cloned folder | Run `claude plugin marketplace remove wp-sage-gutenberg-dev-kit`, then repeat [3.2](#32-install-from-a-folder-no-sign-in-needed-github-desktop) with the new path. |
+| Plugin stopped working after moving the cloned folder | Run `claude plugin marketplace remove wp-sage-gutenberg-dev-kit`, then repeat [3.2](#32-install-from-a-folder-for-testing-local-changes) with the new path — or switch to the normal install ([3.1](#31-quick-install--2-commands-in-claude-code)). |
 
 ---
 
