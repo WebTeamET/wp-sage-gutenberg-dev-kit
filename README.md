@@ -25,16 +25,24 @@ flowchart LR
     class K opt
 ```
 
-> [!IMPORTANT]
-> **Before you start (private repo):**
-> 1. [Claude Code](https://claude.com/claude-code) is installed.
-> 2. Your GitHub account has access to this repo — no access? Ask a WebTeamET admin.
-> 3. Your computer is signed in to GitHub **once** (so install and auto-update can download):
+> [!NOTE]
+> **Before you start — a quick one-time setup**
+>
+> This toolkit lives in a private GitHub repo, so your computer just needs to sign in to GitHub once.
+> After that, installing and updating happen on their own.
+>
+> 1. Make sure [Claude Code](https://claude.com/claude-code) is installed.
+> 2. Check that you can open this repo on GitHub. If you can't, just ask a WebTeamET admin to add you.
+> 3. Sign in to GitHub from your computer. Paste this into **Terminal**:
 >    ```bash
 >    brew install gh && gh auth login && gh auth setup-git
 >    ```
->    Windows: install [GitHub CLI](https://cli.github.com), then run `gh auth login` and `gh auth setup-git`.
->    Rather not? Use the GitHub Desktop way under step 1.
+>    This adds GitHub's small helper tool, opens your browser so you can sign in, and remembers the sign-in
+>    so updates can download quietly in the background.
+>
+>    On Windows, install [GitHub CLI](https://cli.github.com), then run `gh auth login` and `gh auth setup-git`.
+>
+> Prefer not to use Terminal? That's completely fine. You can install with GitHub Desktop instead (see step 1).
 
 ---
 
@@ -68,8 +76,8 @@ your computer.
 
 <br>
 
-Your computer isn't signed in to GitHub (see *Before you start*), or your account has no access yet. Without signing in,
-use GitHub Desktop instead:
+This usually means your computer isn't signed in to GitHub yet (see *Before you start*), or your account hasn't been
+given access yet. No problem — you can install with GitHub Desktop instead:
 
 1. In [GitHub Desktop](https://desktop.github.com): **File → Clone Repository** → pick `WebTeamET/wp-sage-gutenberg-dev-kit` → save it in **Documents**.
 2. Run the same two commands, with the folder instead of the GitHub address:
@@ -174,12 +182,12 @@ Installed with GitHub Desktop? Click **Pull origin** there first.
 
 <details>
 <summary>“Authentication failed” or “Repository not found”</summary>
-<br>Sign in once (see <i>Before you start</i>), or use the GitHub Desktop way under step 1.
+<br>Your computer probably isn't signed in to GitHub yet. Follow the one-time sign-in in <i>Before you start</i>, or use the GitHub Desktop option under step 1.
 </details>
 
 <details>
 <summary>I can't see this repo on GitHub</summary>
-<br>Your account has no access yet — ask a WebTeamET admin to add you (Read access is enough).
+<br>Your account may not have access yet. Just ask a WebTeamET admin to add you (Read access is enough).
 </details>
 
 <details>
