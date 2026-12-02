@@ -17,7 +17,6 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
 
 const args = { urls: [], files: [], strategy: 'both', runs: 3, out: null, source: 'auto', status: false };
 for (const a of process.argv.slice(2)) {
@@ -278,7 +277,7 @@ if (args.urls.length) {
       console.error('    Ways to continue (pick one, then keep using it for before/after):\n'
         + '    1. Lighthouse on this computer: npm install -g lighthouse (ask the user first), then --source=lighthouse\n'
         + '    2. The user runs https://pagespeed.web.dev and shares the scores + top items (a screenshot is fine)\n'
-        + `    3. Optional: save a free API key once — bash "${path.join(path.dirname(fileURLToPath(import.meta.url)), 'set-psi-key.sh')}"`);
+        + '    3. Optional: the user says "add my PageSpeed key" (sage-wp-toolkit:pagespeed-key skill — guided, under a minute)');
       process.exit(1);
     }
   }

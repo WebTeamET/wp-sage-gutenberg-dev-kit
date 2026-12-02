@@ -1,5 +1,5 @@
 {
-  "description": "Loads the toolkit's core rules at session start, but only inside Sage / Acorn projects.",
+  "description": "SessionStart: loads the toolkit's core rules, only inside Sage / Acorn projects. SessionEnd: on /logout, deletes the optional saved PageSpeed API key. Neither loads any speed rules.",
   "hooks": {
     "SessionStart": [
       {
@@ -8,6 +8,17 @@
             "type": "command",
             "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/sage-session-start.sh\"",
             "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/sage-session-end.sh\"",
+            "timeout": 5
           }
         ]
       }

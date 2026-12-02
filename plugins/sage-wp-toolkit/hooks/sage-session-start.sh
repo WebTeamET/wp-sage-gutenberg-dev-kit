@@ -44,7 +44,5 @@ These toolkit rules are ACTIVE for this whole session. Load the named skill befo
 4. Any HTML / CSS / JS edit → sage-wp-toolkit:frontend-code-rules.
 5. ACF → read wordpress-sage-theme references/acf.md "Safety rules" before changing field groups or ACF JSON.
 6. Never write credentials, tokens or client personal data into code, commits or chat; use [API_KEY]-style placeholders.
-7. Speed / PageSpeed / Core Web Vitals work → sage-wp-toolkit:speed-optimization (evidence from the report only,
-   live server timing, zero layout/function change, max 2 attempts per fix). Full run: /sage-wp-toolkit:speed-optimize.
 MSG
 exit 0

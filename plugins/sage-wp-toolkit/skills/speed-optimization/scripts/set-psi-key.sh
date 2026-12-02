@@ -12,7 +12,7 @@
 #   bash set-psi-key.sh --status    is a key saved?
 #   bash set-psi-key.sh --remove    delete the saved key
 #
-# Exit 0 = saved / status shown · 1 = not saved (reason printed) · 2 = usage error
+# Exit 0 = saved / status shown · 1 = not saved (reason printed) · 2 = usage error · 3 = no key on the clipboard
 set -u
 
 DIR="${XDG_CONFIG_HOME:-$HOME/.config}/sage-wp-toolkit"
@@ -54,8 +54,8 @@ else
     read -rs KEY; echo
     KEY=$(clean "$KEY")
   else
-    echo "No API key on the clipboard. Copy the key (it starts with AIza) and run this again."
-    exit 1
+    echo "NO_KEY_ON_CLIPBOARD: no PageSpeed API key is copied right now."
+    exit 3
   fi
 fi
 printf '%s' "$KEY" | grep -Eq "$KEY_RE" || { echo "That doesn't look like a Google API key (starts with AIza, 39 characters). Nothing saved."; exit 1; }

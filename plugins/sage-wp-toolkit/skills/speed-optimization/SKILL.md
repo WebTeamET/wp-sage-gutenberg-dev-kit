@@ -1,12 +1,18 @@
 ---
 name: speed-optimization
-description: 'MANDATORY rules for any page-speed / PageSpeed Insights / Lighthouse / Core Web Vitals work on a Sage or Radicle (Acorn) WordPress site — evidence-only fixes taken from the PageSpeed/Lighthouse report, live server response time measured first, zero layout or functionality change, no guess-and-retry loops. Use whenever the user asks to make a site faster, raise a PageSpeed score, fix LCP/CLS/TBT/INP/TTFB, or runs /sage-wp-toolkit:speed-optimize. Apply automatically, do not wait to be asked.'
+description: 'Sage/Radicle PageSpeed optimization playbook. Use ONLY when the user explicitly asks for a speed / PageSpeed optimization task on a site or page (e.g. "optimize PageSpeed of the whole site", "use the toolkit to make this site faster") or runs /sage-wp-toolkit:speed-optimize. Not for small edits the user dictates — do those exactly as asked.'
 ---
 
-# Speed Optimization — Sage / Radicle (MANDATORY)
+# Speed Optimization — Sage / Radicle
 
 Senior-engineer playbook distilled from real Sage/Radicle speed projects (one went mobile 57 → 93, desktop 66 → 98).
-For the full step-by-step run, use `/sage-wp-toolkit:speed-optimize`. These rules apply to *any* speed work, even a one-line ask.
+
+**When this applies (no wasted tokens):**
+- The user asked for a speed / PageSpeed optimization *task* (whole site, a page, a score target), or named this
+  toolkit for it → for a full run, Read `${CLAUDE_PLUGIN_ROOT}/commands/speed-optimize.md` and follow it step by step;
+  for a narrower ask, apply these rules to that scope.
+- The user gave their own specific instruction (e.g. "add lazy loading to this image", "defer this script") → do exactly
+  that, nothing more. Don't start an audit, don't load the references.
 
 ## 1. The three laws
 
@@ -47,7 +53,7 @@ For the full step-by-step run, use `/sage-wp-toolkit:speed-optimize`. These rule
   sees (signup popup, chat bubble), delaying consent / payment / cart / booking scripts (never delay those at all).
 - **Ask before** any plugin setting change, server/hosting change, tracking delay (client consent) or package install.
 - **No credentials** in code or chat. A PageSpeed API key is optional; it is saved only through
-  `/sage-wp-toolkit:pagespeed-key` (clipboard → private file outside every project) or the `PSI_API_KEY` env var.
+  the `pagespeed-key` skill (clipboard → private file outside every project) or the `PSI_API_KEY` env var.
   Never ask for it in chat, never read or print the key file.
 
 ## 4. Anti-loop rules (never burn hours on one thing)
@@ -73,4 +79,4 @@ Delays are measured, never copied. Full method in `references/fixes.md` § Timin
 - `references/fixes.md` — proven fix patterns with code, in the order above, plus the timing method.
 - `references/measure-and-verify.md` — measuring (PSI, Lighthouse, server), proving nothing changed, releasing.
 - Scripts (read-only): `scripts/psi-report.mjs`, `scripts/measure-server.sh`, `scripts/speed-scan.sh`;
-  `scripts/set-psi-key.sh` saves the optional key (run via `/sage-wp-toolkit:pagespeed-key`).
+  `scripts/set-psi-key.sh` saves the optional key (run it only through the `pagespeed-key` skill).

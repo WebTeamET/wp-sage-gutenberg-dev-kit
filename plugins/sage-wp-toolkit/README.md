@@ -10,14 +10,14 @@ Claude Code plugin for Sage 11 (Blade + Tailwind v4 + Vite + Acorn) WordPress th
 - `wp-block-development` — Gutenberg block internals: attributes, deprecations, inner blocks, dynamic rendering.
 - `wp-performance` — diagnostics for autoload options, cron, DB queries, object cache, `wp-cli` profiling.
 - `gutenberg-editor-parity` — **mandatory** for every block: editor canvas looks like the frontend, all text edited inline with `RichText`, images click-to-replace, links in the toolbar, sidebar = settings only, repeaters = `InnerBlocks`.
-- `speed-optimization` — **mandatory** for speed work: fixes only what the PageSpeed/Lighthouse report proves, live server timing first, zero layout/function change, no retry loops.
+- `pagespeed-key` — optional: say "add my PageSpeed key" / "remove my PageSpeed key"; guided, saved privately, never shown.
+- `speed-optimization` — loads **only** when you ask for a speed / PageSpeed task: fixes only what the PageSpeed/Lighthouse report proves, live server timing first, zero layout/function change, no retry loops.
 - `security-hardening` — **mandatory**: (A) nothing unauthenticated can write or inject (AJAX, REST, forms, script fields, block attributes); (B) PolinRider supply-chain defence with a read-only `scripts/supply-chain-scan.sh` that must pass before any npm/composer/build command.
 
 **Commands** (invoke explicitly):
 - `/sage-wp-toolkit:make-acorn-block` — scaffold a dynamic Gutenberg block from raw HTML + notes.
 - `/sage-wp-toolkit:figma-to-block` — scaffold a block from a Figma URL via Figma MCP.
 - `/sage-wp-toolkit:speed-optimize` — measure, fix and verify PageSpeed (target 95 mobile / 98 desktop) without changing layout or features.
-- `/sage-wp-toolkit:pagespeed-key` — optional: save a PageSpeed API key safely (copy it first; never shown).
 - `/sage-wp-toolkit:add-branding-section` — add a new settings section to a branding admin page, following the standard 5-layer pattern.
 
 **Bundled MCP server:**

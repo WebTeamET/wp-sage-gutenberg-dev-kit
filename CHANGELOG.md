@@ -17,11 +17,16 @@ New: evidence-based speed optimization, built from what worked on real Sage / Ra
 - **Three read-only scripts:** `psi-report.mjs` (PageSpeed median of 3 + ranked report evidence; reads local Lighthouse
   JSON too; no API key needed, falls back to local Lighthouse or pagespeed.web.dev when the free quota is used up),
   `measure-server.sh` (live TTFB + cache/cookie/compression headers), `speed-scan.sh` (theme code hints).
-- **New command `/sage-wp-toolkit:pagespeed-key`** (optional). Copy a PageSpeed API key, run the command: it is read from
-  the clipboard, checked with Google, saved to a private file outside every project and never shown. Without a key
+- **New skill `pagespeed-key`** (optional). Say "add my PageSpeed key" (or `/sage-wp-toolkit:pagespeed-key`): Claude opens
+  Google Cloud, gives 3 short steps, then reads the copied key from the clipboard, checks it with Google, saves it to a
+  private file outside every project and never shows it. "remove my PageSpeed key" deletes it. Without a key
   everything still works; when the free shared quota runs out, measuring switches to local Lighthouse automatically
   (if installed) or asks one simple question.
-- Startup hook, `CLAUDE.md` template and READMEs point to the new rules.
+- **Zero tokens unless asked:** speed rules are not in the startup hook or the `CLAUDE.md` template; the speed skill
+  loads only on an explicit speed / PageSpeed task; `/speed-optimize` runs only when typed (`disable-model-invocation`).
+  The user's own specific instructions are done as given.
+- **New SessionEnd hook:** `/logout` deletes the saved PageSpeed key, so the next person adds their own. Silent, no network.
+- READMEs point to the new command and skills.
 - **Docs:** `README.md` is now a short install guide (2 commands inside Claude Code). All detail moved to the new
   `DOCUMENTATION.md`, linked from the README.
 

@@ -1,6 +1,7 @@
 ---
-description: Make a Sage / Radicle WordPress site as fast as possible (target PageSpeed 95 mobile / 98 desktop) with zero layout or functionality change — evidence from PageSpeed/Lighthouse only, live server timing, no loops
+description: Optimize PageSpeed of a Sage / Radicle site (target 95 mobile / 98 desktop) with no layout or feature change
 argument-hint: "[live-url] [audit]"
+disable-model-invocation: true
 ---
 
 # Speed Optimize
@@ -79,7 +80,7 @@ Run the supply-chain scan before any `npm`/`composer` command: `bash "${CLAUDE_P
    write it in the state file and pass the same `--source=` for every later measurement so numbers compare.
    Only if it stops (quota used up, no Lighthouse), ask once with AskUserQuestion — **"Google's free PageSpeed limit is
    used up for now. How should we continue?"**:
-   - *Add my free API key (Recommended — 1 minute: copy the key, then type `/sage-wp-toolkit:pagespeed-key`)*
+   - *Add a free API key (Recommended — under a minute, I'll guide you)* → follow the `sage-wp-toolkit:pagespeed-key` skill
    - Install Lighthouse on this computer (`npm install -g lighthouse`, one time)
    - I'll run pagespeed.web.dev myself and share the scores (a screenshot is fine)
    Then continue with that choice. Don't retry the API in a loop.

@@ -1,7 +1,7 @@
 # WordPress Sage Toolkit — Full Documentation
 
 Everything about the `sage-wp-toolkit` Claude Code plugin in one place.
-New here? The short install guide is in [`README.md`](README.md). Come back to this file when you need detail.
+New here? The 3-minute visual setup guide is [`README.md`](README.md). Come back to this file when you need detail.
 
 **Current version: 1.4.0** · Changes: [`CHANGELOG.md`](CHANGELOG.md)
 
@@ -44,7 +44,8 @@ Claude loads these by itself when the task matches. You never call them by name.
 | `wordpress-sage-theme` | Sage, Blade and ACF patterns, theme scaffolding, the template hierarchy and ACF safety rules. |
 | `wp-block-development` | Gutenberg internals: `block.json`, attributes, deprecations, inner blocks, dynamic rendering. |
 | `wp-performance` | Backend diagnostics: autoloaded options, cron, DB queries, object cache, WP-CLI profiling. |
-| `speed-optimization` | **Mandatory for speed work.** Fixes only what the PageSpeed / Lighthouse report proves, measures the live server first, keeps layout and features identical, and never loops on one fix (max 2 attempts, then stop and report). |
+| `pagespeed-key` | *Optional.* Say "add / remove my PageSpeed key" — guided setup in under a minute, saved privately, never shown. |
+| `speed-optimization` | **Loads only when you ask for a speed / PageSpeed task** (zero tokens otherwise; your own one-line instructions are done as you say). Fixes only what the PageSpeed / Lighthouse report proves, measures the live server first, keeps layout and features identical, and never loops on one fix (max 2 attempts, then stop and report). |
 
 ### 1.2 Slash commands — you run these
 
@@ -54,7 +55,6 @@ Claude loads these by itself when the task matches. You never call them by name.
 | `/sage-wp-toolkit:figma-to-block` | Build a block from a Figma URL, then check it against a screenshot. | Figma connected (see [3.4](#34-connect-figma-only-for-figma-to-block)) |
 | `/sage-wp-toolkit:add-branding-section` | Add a settings section to the **Appearance → Branding** admin page (all 5 layers). | A theme that already has `app/Providers/BrandingServiceProvider.php` |
 | `/sage-wp-toolkit:speed-optimize` | Make a site as fast as possible (target PageSpeed 95 mobile / 98 desktop) with no change to layout or features. | Node.js 20+ (no API key needed) |
-| `/sage-wp-toolkit:pagespeed-key` | *Optional:* save, check or remove a free PageSpeed API key — safely, never shown. | A key copied to the clipboard |
 
 How to use each one: [section 5](#5-how-to-use-it).
 
@@ -62,7 +62,8 @@ How to use each one: [section 5](#5-how-to-use-it).
 
 When Claude Code starts inside a **Sage / Acorn project** (a `composer.json` that requires `roots/acorn`, in the project
 root or a normal theme folder), a startup hook loads the core rules into the session: editor parity, security, the
-supply-chain scan, front-end rules, ACF safety and the speed rules. You don't type anything.
+supply-chain scan, front-end rules and ACF safety. You don't type anything. (Speed rules are **not** loaded here — they
+load only when you ask for speed work, so they cost nothing otherwise.)
 
 - In any other project it prints nothing and costs nothing.
 - It is read-only: it only looks for `composer.json` files, uses no network and runs no project code.
@@ -222,13 +223,16 @@ AJAX save, admin UI and defaults. The theme must already have `app/Providers/Bra
 
 Add `audit` at the end to only measure and report, with no code changes.
 
+**When it runs:** only when you type the command, or clearly ask for a speed task — e.g. *"optimize PageSpeed of the
+whole site"* or *"use the toolkit to make this page faster"*. Your own specific instructions (e.g. *"add lazy loading to
+this image"*) are done exactly as you say, without the playbook. Nothing speed-related loads otherwise — zero tokens.
+
 **No API key needed.** Scores come from Google's PageSpeed API (free, no key). That free limit is shared by everyone,
 so sometimes it's used up. Then the command switches by itself to Lighthouse on your computer (if installed), or asks
 you one question: add a key, install Lighthouse, or run [pagespeed.web.dev](https://pagespeed.web.dev) yourself.
 It always compares before/after from the same source.
 
-**Have a key? (optional, gives you your own limit)** — copy it, then type `/sage-wp-toolkit:pagespeed-key`. Done.
-See [5.6](#56-pagespeed-api-key-optional).
+**Want your own limit? (optional)** Say **"add my PageSpeed key"** — see [5.6](#56-pagespeed-api-key-optional).
 
 What happens:
 
@@ -250,29 +254,18 @@ If 95 / 98 can't be reached in code (e.g. third-party scripts or hosting), the r
 
 ### 5.6 PageSpeed API key (optional)
 
-You don't need a key. A free key only gives you your own daily PageSpeed limit instead of the shared one.
+Not needed — it only gives you your own daily PageSpeed limit. **Free, no credit card.**
 
-**Get one (about 2 minutes, free, no credit card):** [console.cloud.google.com](https://console.cloud.google.com) →
-create a project → **APIs & Services → Library** → "PageSpeed Insights API" → **Enable** → **Credentials → Create
-credentials → API key**. Set **API restrictions** to *PageSpeed Insights API* and leave **Application restrictions** on
-*None* (a "Websites" restriction blocks the terminal). Click **Create** and copy the key.
-
-**Save it:** with the key still copied, type in Claude Code:
-
-```
-/sage-wp-toolkit:pagespeed-key
-```
-
-It reads the key from your clipboard, checks it with Google, saves it in a private file only you can read
-(`~/.config/sage-wp-toolkit/psi-api-key`, outside every project, so it's never committed) and clears the clipboard.
-The key is never shown on screen or in chat. No restart needed.
-
-| Want to | Type |
+| Say to Claude | What happens |
 |---|---|
-| Check if a key is saved | `/sage-wp-toolkit:pagespeed-key status` |
-| Remove it | `/sage-wp-toolkit:pagespeed-key remove` |
+| **"add my PageSpeed key"** | Claude opens Google Cloud and gives 3 short steps (Enable → create API key → copy). Say "done" and it's checked and saved. |
+| **"is my PageSpeed key saved?"** | Shows yes/no (masked, e.g. `AIza…1a2B`). |
+| **"remove my PageSpeed key"** | Deletes it. |
 
-**Never paste the key into the chat.** If that happens, delete the key in Google Cloud → Credentials and create a new one.
+Same as `/sage-wp-toolkit:pagespeed-key` (with `status` or `remove`). The key is read from your clipboard, saved in a
+private file only you can read (outside every project, never committed), and never shown in chat.
+**Logging out of Claude Code (`/logout`) deletes the saved key automatically**, so the next person adds their own.
+**Never paste a key into the chat** — if it happens, delete that key in Google Cloud and make a new one.
 
 ### 5.7 Helper scripts (Claude runs these for you)
 
@@ -329,9 +322,7 @@ When someone pushes a new version:
 | `/sage-wp-toolkit:` commands don't appear | Restart Claude Code. Then check `claude plugin list` shows the plugin as **enabled**; if it is disabled, run `claude plugin enable sage-wp-toolkit@wordpress-sage-toolkit`. |
 | Two copies of the plugin / odd behaviour | An older edition is still installed. See [3.5](#35-moving-from-an-older-edition). |
 | `figma-to-block` says Figma is not connected | Run `/mcp` → **figma** → sign in. |
-| `speed-optimize` says *Quota exceeded* | Normal — Google's free no-key limit is shared and sometimes used up. The command switches to Lighthouse or asks how to continue. Optional: save a free key with `/sage-wp-toolkit:pagespeed-key` ([5.6](#56-pagespeed-api-key-optional)). |
-| `pagespeed-key` says *No API key on the clipboard* | Copy the key again in Google Cloud (Credentials → your key → Show key → copy), then rerun. |
-| `pagespeed-key` says the API is not enabled / key is blocked | Do the one fix it prints in Google Cloud, then rerun. |
+| `speed-optimize` says *Quota exceeded* | Normal — Google's free no-key limit is shared and sometimes used up. The command switches to Lighthouse or asks how to continue. Optional: say "add my PageSpeed key" ([5.6](#56-pagespeed-api-key-optional)). |
 | `bash: command not found` on Windows | Run the scan from **Git Bash** or WSL instead of PowerShell or CMD. |
 | `node: command not found` | Install Node.js 20+ (LTS) from nodejs.org. Only the block-list and performance helpers need it. |
 | Startup rules don't appear in a Sage project | Start Claude Code from the project folder (or its parent), and check that the theme's `composer.json` requires `roots/acorn`. On Windows, Claude Code needs Git Bash installed to run hooks. |

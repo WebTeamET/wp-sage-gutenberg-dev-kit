@@ -11,7 +11,6 @@ automatically; these lines are a backup reminder. No exceptions:
 - **Any Gutenberg block** → follow `sage-wp-toolkit:gutenberg-editor-parity` (editor = frontend, inline RichText, InnerBlocks repeaters, sidebar = settings only).
 - **Any PHP that handles requests or prints data** → follow `sage-wp-toolkit:security-hardening`.
 - **Before `npm install|ci`, `npm run dev|build` or `composer install` after a pull, clone or unzip** → run the supply-chain scan; exit 1 = stop.
-- **Speed / PageSpeed work** → follow `sage-wp-toolkit:speed-optimization`; full run: `/sage-wp-toolkit:speed-optimize`.
 - **ACF field groups / ACF JSON** → read the Safety rules in the `wordpress-sage-theme` skill's `references/acf.md` first.
 - Never put credentials or client personal data in code, commits or chat; use `[API_KEY]`-style placeholders.
 
